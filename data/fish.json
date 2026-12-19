@@ -1,0 +1,362 @@
+[
+  {
+    "name": "太阳鱼",
+    "seasons": "春夏",
+    "location": "河流",
+    "start": 6,
+    "end": 19,
+    "weather": "晴"
+  },
+  {
+    "name": "鲶鱼",
+    "seasons": "春秋",
+    "location": "河流",
+    "start": 6,
+    "end": 24,
+    "weather": "雨"
+  },
+  {
+    "name": "西鲱",
+    "seasons": "春夏秋",
+    "location": "河流",
+    "start": 9,
+    "end": 26,
+    "weather": "雨"
+  },
+  {
+    "name": "鲷鱼",
+    "seasons": "全",
+    "location": "河流",
+    "start": 18,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "小嘴鲈鱼",
+    "seasons": "春秋",
+    "location": "镇河/森林池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "大嘴鲈鱼",
+    "seasons": "全",
+    "location": "山湖",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "鲤鱼",
+    "seasons": "春夏秋",
+    "location": "山湖",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "大头鱼",
+    "seasons": "全",
+    "location": "山湖",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "鲢鱼",
+    "seasons": "全",
+    "location": "山湖/森林河",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "沙丁鱼",
+    "seasons": "春秋冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "鳀鱼",
+    "seasons": "春秋",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "鲱鱼",
+    "seasons": "春冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "比目鱼",
+    "seasons": "春夏",
+    "location": "海洋",
+    "start": 6,
+    "end": 20,
+    "weather": "全"
+  },
+  {
+    "name": "鳗鱼",
+    "seasons": "春秋",
+    "location": "海洋",
+    "start": 16,
+    "end": 26,
+    "weather": "雨"
+  },
+  {
+    "name": "大比目鱼",
+    "seasons": "春夏冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 11,
+    "weather": "全"
+  },
+  {
+    "name": "大比目鱼",
+    "seasons": "春夏冬",
+    "location": "海洋",
+    "start": 19,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "金枪鱼",
+    "seasons": "夏冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "红鲷鱼",
+    "seasons": "夏秋",
+    "location": "海洋",
+    "start": 6,
+    "end": 19,
+    "weather": "雨"
+  },
+  {
+    "name": "罗非鱼",
+    "seasons": "夏秋",
+    "location": "海洋",
+    "start": 6,
+    "end": 14,
+    "weather": "全"
+  },
+  {
+    "name": "河豚",
+    "seasons": "夏",
+    "location": "海洋",
+    "start": 12,
+    "end": 16,
+    "weather": "晴"
+  },
+  {
+    "name": "章鱼",
+    "seasons": "夏",
+    "location": "海洋",
+    "start": 6,
+    "end": 13,
+    "weather": "全"
+  },
+  {
+    "name": "超级海参",
+    "seasons": "夏秋",
+    "location": "海洋",
+    "start": 18,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "虹鳟鱼",
+    "seasons": "夏",
+    "location": "河流/山湖",
+    "start": 6,
+    "end": 19,
+    "weather": "晴"
+  },
+  {
+    "name": "狗鱼",
+    "seasons": "夏冬",
+    "location": "河流/森林池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "鲟鱼",
+    "seasons": "夏冬",
+    "location": "山湖",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "鲑鱼",
+    "seasons": "秋",
+    "location": "河流",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "虎纹鳟鱼",
+    "seasons": "秋冬",
+    "location": "河流",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "大眼鱼",
+    "seasons": "秋",
+    "location": "河流/山湖/森林池塘",
+    "start": 12,
+    "end": 26,
+    "weather": "雨"
+  },
+  {
+    "name": "海参",
+    "seasons": "秋冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 19,
+    "weather": "全"
+  },
+  {
+    "name": "长鳍金枪鱼",
+    "seasons": "秋冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 11,
+    "weather": "全"
+  },
+  {
+    "name": "长鳍金枪鱼",
+    "seasons": "秋冬",
+    "location": "海洋",
+    "start": 18,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "鱿鱼",
+    "seasons": "冬",
+    "location": "海洋",
+    "start": 18,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "河鲈",
+    "seasons": "冬",
+    "location": "河流/山湖/森林池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "蛇齿单线鱼",
+    "seasons": "冬",
+    "location": "河流/山湖",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "午夜鲤鱼",
+    "seasons": "秋冬",
+    "location": "山湖/森林池塘",
+    "start": 22,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "木跃鱼",
+    "seasons": "全",
+    "location": "秘密森林",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "鲶鱼",
+    "seasons": "春夏秋",
+    "location": "秘密森林",
+    "start": 6,
+    "end": 24,
+    "weather": "雨"
+  },
+  {
+    "name": "沙鱼",
+    "seasons": "全",
+    "location": "沙漠",
+    "start": 6,
+    "end": 20,
+    "weather": "全"
+  },
+  {
+    "name": "蝎鲤鱼",
+    "seasons": "全",
+    "location": "沙漠",
+    "start": 6,
+    "end": 20,
+    "weather": "全"
+  },
+  {
+    "name": "鬼鱼",
+    "seasons": "全",
+    "location": "矿井20或60层",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "石鱼",
+    "seasons": "全",
+    "location": "矿井20层",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "冰柱鱼",
+    "seasons": "全",
+    "location": "矿井60层",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "岩浆鳗鱼",
+    "seasons": "全",
+    "location": "矿井100层",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "史莱姆鱼",
+    "seasons": "全",
+    "location": "突变虫穴",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  },
+  {
+    "name": "鲤鱼",
+    "seasons": "全",
+    "location": "下水道",
+    "start": 6,
+    "end": 26,
+    "weather": "全"
+  }
+]

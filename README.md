@@ -1,0 +1,22 @@
+# 谷间日历
+
+星露谷物语 1.6 中文查询手册。前端只读取随网站发布的资料。日期、筛选和搜索仅保留在当前页面内存中，重新加载后恢复第 1 年春 15 日。没有用户存档、写入接口、登录模块或数据同步任务。旧版浏览器数据不再使用。
+
+## 开发和部署
+
+在项目根目录执行 `python3 -m http.server 8080` 后访问本地网站。ES 模块及 JSON 需要 HTTP 服务。使用 Node.js 22 或更高版本运行 `node --test`，无需安装依赖。
+
+静态发布时同时复制 `index.html`、`css/`、`js/` 和 `data/`，路径均相对于站点根目录下的对应文件。GitHub 和私人在线版是两个发布目标，提交到仓库不会自动更新私人在线版。
+
+## 维护资料
+
+- `data/crops.json` 包含适生季节、首熟天数、再生间隔、单次产量、价格和种子来源。未知价格用 null。pierreYear 为皮埃尔开始出售的年份，irrigatedDays 为临水生长天数。
+- `data/fish.json` 每个时间段一条，包含开始时刻，不含结束时刻。24 和 25 代表午夜与凌晨一点。
+- `data/villagers.json` 包含生日、出现年份和最爱节选。`data/festivals.json` 以季节和日数组合作为键。
+- 更新时只编辑受信任的静态资料，运行测试后整体发布。将来如从外部来源同步，先在构建阶段验证字段并清理 HTML，再生成同结构的静态 JSON。不要将访问凭据放进前端。
+
+## 代码边界
+
+`js/catalog.js` 是资料加载入口。`js/calendar.js` 使用从零开始的绝对日序。`js/farming.js`、`js/fishing.js` 和 `js/villagers.js` 提供独立查询，`js/sidebar.js` 组合月历与提示。`js/app.js` 管理页面内筛选及交互。桌面和移动端样式分别位于 `css/style.css`、`css/mobile.css`。
+
+基础数据沿用第一版，鱼类与礼物为节选。参考 [作物](https://zh.stardewvalleywiki.com/农作物)、[鱼类](https://stardewvalleywiki.com/Fish)、[礼物](https://stardewvalleywiki.com/List_of_All_Gifts)。
