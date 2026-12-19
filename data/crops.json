@@ -1,7 +1,6 @@
 [
   {
     "name": "防风草",
-    "icon": "🥕",
     "seasons": "春",
     "days": 4,
     "regrow": 0,
@@ -13,7 +12,6 @@
   },
   {
     "name": "土豆",
-    "icon": "🥔",
     "seasons": "春",
     "days": 6,
     "regrow": 0,
@@ -25,7 +23,6 @@
   },
   {
     "name": "花椰菜",
-    "icon": "🥦",
     "seasons": "春",
     "days": 12,
     "regrow": 0,
@@ -37,7 +34,6 @@
   },
   {
     "name": "青豆",
-    "icon": "🫛",
     "seasons": "春",
     "days": 10,
     "regrow": 3,
@@ -49,7 +45,6 @@
   },
   {
     "name": "甘蓝菜",
-    "icon": "🥬",
     "seasons": "春",
     "days": 6,
     "regrow": 0,
@@ -61,7 +56,6 @@
   },
   {
     "name": "郁金香",
-    "icon": "🌷",
     "seasons": "春",
     "days": 6,
     "regrow": 0,
@@ -73,7 +67,6 @@
   },
   {
     "name": "蓝爵",
-    "icon": "🪻",
     "seasons": "春",
     "days": 7,
     "regrow": 0,
@@ -85,7 +78,6 @@
   },
   {
     "name": "草莓",
-    "icon": "🍓",
     "seasons": "春",
     "days": 8,
     "regrow": 4,
@@ -97,7 +89,6 @@
   },
   {
     "name": "胡萝卜",
-    "icon": "🥕",
     "seasons": "春",
     "days": 3,
     "regrow": 0,
@@ -109,7 +100,6 @@
   },
   {
     "name": "咖啡豆",
-    "icon": "🫘",
     "seasons": "春夏",
     "days": 10,
     "regrow": 2,
@@ -121,7 +111,6 @@
   },
   {
     "name": "大黄",
-    "icon": "🌱",
     "seasons": "春",
     "days": 13,
     "regrow": 0,
@@ -133,7 +122,6 @@
   },
   {
     "name": "蒜",
-    "icon": "🧄",
     "seasons": "春",
     "days": 4,
     "regrow": 0,
@@ -145,7 +133,6 @@
   },
   {
     "name": "未碾米",
-    "icon": "🌾",
     "seasons": "春",
     "days": 8,
     "regrow": 0,
@@ -161,7 +148,6 @@
   },
   {
     "name": "上古水果",
-    "icon": "🫐",
     "seasons": "春夏秋",
     "days": 28,
     "regrow": 7,
@@ -173,7 +159,6 @@
   },
   {
     "name": "甜瓜",
-    "icon": "🍈",
     "seasons": "夏",
     "days": 12,
     "regrow": 0,
@@ -185,7 +170,6 @@
   },
   {
     "name": "蓝莓",
-    "icon": "🫐",
     "seasons": "夏",
     "days": 13,
     "regrow": 4,
@@ -197,7 +181,6 @@
   },
   {
     "name": "辣椒",
-    "icon": "🌶️",
     "seasons": "夏",
     "days": 5,
     "regrow": 3,
@@ -209,7 +192,6 @@
   },
   {
     "name": "番茄",
-    "icon": "🍅",
     "seasons": "夏",
     "days": 11,
     "regrow": 4,
@@ -221,7 +203,6 @@
   },
   {
     "name": "啤酒花",
-    "icon": "🌿",
     "seasons": "夏",
     "days": 11,
     "regrow": 1,
@@ -233,7 +214,6 @@
   },
   {
     "name": "萝卜",
-    "icon": "🌱",
     "seasons": "夏",
     "days": 6,
     "regrow": 0,
@@ -245,7 +225,6 @@
   },
   {
     "name": "虞美人",
-    "icon": "🌺",
     "seasons": "夏",
     "days": 7,
     "regrow": 0,
@@ -257,7 +236,6 @@
   },
   {
     "name": "夏季亮片",
-    "icon": "🌼",
     "seasons": "夏",
     "days": 8,
     "regrow": 0,
@@ -269,7 +247,6 @@
   },
   {
     "name": "红叶卷心菜",
-    "icon": "🥬",
     "seasons": "夏",
     "days": 9,
     "regrow": 0,
@@ -281,7 +258,6 @@
   },
   {
     "name": "杨桃",
-    "icon": "⭐",
     "seasons": "夏",
     "days": 13,
     "regrow": 0,
@@ -293,7 +269,6 @@
   },
   {
     "name": "夏南瓜",
-    "icon": "🥒",
     "seasons": "夏",
     "days": 6,
     "regrow": 3,
@@ -305,7 +280,6 @@
   },
   {
     "name": "芋头",
-    "icon": "🍠",
     "seasons": "夏",
     "days": 10,
     "regrow": 0,
@@ -318,7 +292,6 @@
   },
   {
     "name": "菠萝",
-    "icon": "🍍",
     "seasons": "夏",
     "days": 14,
     "regrow": 7,
@@ -330,7 +303,6 @@
   },
   {
     "name": "小麦",
-    "icon": "🌾",
     "seasons": "夏秋",
     "days": 4,
     "regrow": 0,
@@ -342,7 +314,6 @@
   },
   {
     "name": "玉米",
-    "icon": "🌽",
     "seasons": "夏秋",
     "days": 14,
     "regrow": 4,
@@ -354,7 +325,6 @@
   },
   {
     "name": "向日葵",
-    "icon": "🌻",
     "seasons": "夏秋",
     "days": 8,
     "regrow": 0,
@@ -366,7 +336,6 @@
   },
   {
     "name": "南瓜",
-    "icon": "🎃",
     "seasons": "秋",
     "days": 13,
     "regrow": 0,
@@ -378,7 +347,6 @@
   },
   {
     "name": "蔓越莓",
-    "icon": "🍒",
     "seasons": "秋",
     "days": 7,
     "regrow": 5,
@@ -390,7 +358,6 @@
   },
   {
     "name": "茄子",
-    "icon": "🍆",
     "seasons": "秋",
     "days": 5,
     "regrow": 5,
@@ -402,7 +369,6 @@
   },
   {
     "name": "小白菜",
-    "icon": "🥬",
     "seasons": "秋",
     "days": 4,
     "regrow": 0,
@@ -414,7 +380,6 @@
   },
   {
     "name": "葡萄",
-    "icon": "🍇",
     "seasons": "秋",
     "days": 10,
     "regrow": 3,
@@ -426,7 +391,6 @@
   },
   {
     "name": "苋菜",
-    "icon": "🌿",
     "seasons": "秋",
     "days": 7,
     "regrow": 0,
@@ -438,7 +402,6 @@
   },
   {
     "name": "山药",
-    "icon": "🍠",
     "seasons": "秋",
     "days": 10,
     "regrow": 0,
@@ -450,7 +413,6 @@
   },
   {
     "name": "玫瑰仙子",
-    "icon": "🌸",
     "seasons": "秋",
     "days": 12,
     "regrow": 0,
@@ -462,7 +424,6 @@
   },
   {
     "name": "洋蓟",
-    "icon": "🌱",
     "seasons": "秋",
     "days": 8,
     "regrow": 0,
@@ -474,7 +435,6 @@
   },
   {
     "name": "甜菜",
-    "icon": "🌱",
     "seasons": "秋",
     "days": 6,
     "regrow": 0,
@@ -486,7 +446,6 @@
   },
   {
     "name": "西蓝花",
-    "icon": "🥦",
     "seasons": "秋",
     "days": 8,
     "regrow": 4,
@@ -501,7 +460,6 @@
   },
   {
     "name": "宝石甜莓",
-    "icon": "💎",
     "seasons": "秋",
     "days": 24,
     "regrow": 0,
@@ -513,7 +471,6 @@
   },
   {
     "name": "霜瓜",
-    "icon": "🍈",
     "seasons": "冬",
     "days": 7,
     "regrow": 0,
@@ -525,7 +482,6 @@
   },
   {
     "name": "春季野种",
-    "icon": "🌱",
     "seasons": "春",
     "days": 7,
     "regrow": 0,
@@ -537,7 +493,6 @@
   },
   {
     "name": "夏季野种",
-    "icon": "🌱",
     "seasons": "夏",
     "days": 7,
     "regrow": 0,
@@ -549,7 +504,6 @@
   },
   {
     "name": "秋季野种",
-    "icon": "🌱",
     "seasons": "秋",
     "days": 7,
     "regrow": 0,
@@ -561,7 +515,6 @@
   },
   {
     "name": "冬季野种",
-    "icon": "🌱",
     "seasons": "冬",
     "days": 7,
     "regrow": 0,

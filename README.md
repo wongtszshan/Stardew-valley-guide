@@ -6,7 +6,7 @@
 
 在项目根目录执行 `python3 -m http.server 8080` 后访问本地网站。ES 模块及 JSON 需要 HTTP 服务。使用 Node.js 22 或更高版本运行 `node --test`，无需安装依赖。
 
-静态发布时同时复制 `index.html`、`css/`、`js/` 和 `data/`，路径均相对于站点根目录下的对应文件。GitHub 和私人在线版是两个发布目标，提交到仓库不会自动更新私人在线版。
+静态发布时同时复制 `index.html`、`css/`、`js/` 、`data/`、`assets/` 和 `manifest.webmanifest`，路径均相对于站点根目录下的对应文件。GitHub 和私人在线版是两个发布目标，提交到仓库不会自动更新私人在线版。
 
 ## 维护资料
 
@@ -20,3 +20,12 @@
 `js/catalog.js` 是资料加载入口。`js/calendar.js` 使用从零开始的绝对日序。`js/farming.js`、`js/fishing.js` 和 `js/villagers.js` 提供独立查询，`js/sidebar.js` 组合月历与提示。`js/app.js` 管理页面内筛选及交互。桌面和移动端样式分别位于 `css/style.css`、`css/mobile.css`。
 
 基础数据沿用第一版，鱼类与礼物为节选。参考 [作物](https://zh.stardewvalleywiki.com/农作物)、[鱼类](https://stardewvalleywiki.com/Fish)、[礼物](https://stardewvalleywiki.com/List_of_All_Gifts)。
+
+## 图像与署名
+
+星露谷物语与游戏图像 © ConcernedApe（Eric Barone）。本项目为非官方、非商业查询手册。素材来自 [1.6.15 图像资料](https://github.com/ffffhx/stardew-valley-assets)，原作权利归相应权利人所有。
+
+- assets/objects.png 为手册所用的物品图集，来自 Maps/springobjects 和 TileSheets/Objects_2。花朵、腌菜和果酒使用代表色。
+- assets/portraits.png 为 34 位居民的默认表情，来自 Portraits。图集位置与 js/sprites.js 中的名称对应，与查询排序无关。
+- assets/farm.png 用于页头季节风景，包含房屋、鸡、四季树木和山景。网页与桌面图标采用星之果实和自绘木框。
+- 发布时请同时包含 assets/ 和 manifest.webmanifest。全部图片随手册发布，无第三方图片请求。

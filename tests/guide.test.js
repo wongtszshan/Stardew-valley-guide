@@ -62,3 +62,19 @@ test('client uses only static catalog requests and no storage APIs', () => {
   assert.doesNotMatch(scripts + read('index.html'),/localStorage|sessionStorage|indexedDB|document\.cookie|sendBeacon|XMLHttpRequest|WebSocket|我的田地|valley1/)
   assert.equal(scripts.match(/fetch\(/g)?.length,1)
 })
+
+import { sprite, portrait } from '../js/sprites.js'
+test('all displayed assets have atlas positions and app icons exist', () => {
+  const items = new Set([...db.crops, ...db.fish].map(x => x.name))
+  for (const p of db.villagers) {
+    assert.ok(portrait(p.name), p.name)
+    p.loves.forEach(x => items.add(x))
+  }
+  for (const n of items) assert.ok(sprite(n), n)
+  assert.equal(new Set([...items].map(sprite)).size,items.size)
+  for (const size of [32,180,192,512]) {
+    const png = readFileSync(new URL('../assets/icon-' + size + '.png',import.meta.url))
+    assert.equal(png.readUInt32BE(16),size)
+    assert.equal(png.readUInt32BE(20),size)
+  }
+})

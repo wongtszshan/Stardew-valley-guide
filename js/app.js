@@ -1,3 +1,4 @@
+import { sprite } from './sprites.js'
 import { loadCatalog } from './catalog.js'
 import { year, season, seasons, day, week, dateIndex } from './calendar.js'
 import { farming, plan, detail } from './farming.js'
@@ -9,9 +10,9 @@ import { select } from './ui.js'
 
 const $ = selector => document.querySelector(selector)
 const pages = [
-  { title:'种植规划', hint:'搜索作物', view:farming, icon:'M12 21v-7C12 7 16 4 22 4Q22 14 12 14Q2 14 2 6Q12 6 12 14' },
-  { title:'钓鱼', hint:'搜索鱼名', view:fishing, icon:'M6 12Q16 1 23 12Q16 23 6 12L2 17V7L6 12M17 11h.2' },
-  { title:'居民送礼', hint:'搜人名或礼物', view:gifts, icon:'M3 10h18v11H3zM2 6h20v4H2zM12 21V6Q5 6 6 3Q8 0 12 6Q16 0 18 3Q19 6 12 6' }
+  { title:'种植规划', hint:'搜索作物', view:farming, icon:'草莓' },
+  { title:'钓鱼图鉴', hint:'搜索鱼名', view:fishing, icon:'太阳鱼' },
+  { title:'居民送礼', hint:'搜人名或礼物', view:gifts, icon:'粉红蛋糕' }
 ]
 const query = { t:14, page:0, q:'', mode:0, sort:0, wet:false, weather:0, area:0, hour:0 }
 let catalog
@@ -33,7 +34,7 @@ function render() {
   const { t, page } = query
   const s = seasons.indexOf(season(t))
   $('nav').innerHTML = pages.map(({title,icon},i) => `<button data-page="${i}" class="${page===i?'on':''}" aria-pressed="${page===i}">
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icon}"/></svg>${title}</button>`).join('')
+    ${sprite(icon)}${title}</button>`).join('')
   landscape(s)
   $('#kicker').textContent = `第 ${year(t)} 年　/　星期${week(t)}　·　${day(t)===28?'明天换季':'距换季还有 '+(29-day(t))+' 天'}`
   $('#date').textContent = `${season(t)}季 ${day(t)} 日`
@@ -42,7 +43,7 @@ function render() {
     ${select('season',[...seasons].map(x=>x+'季'),s,'季节')}
     ${select('day',Array.from({length:28},(_,i)=>(i+1)+' 日'),day(t)-1,'日期')}
     <button class="solid" aria-label="下一天" data-date="${t+1}">›</button>`
-  $('#title').textContent = pages[page].title
+  $('#title').innerHTML = sprite(pages[page].icon) + pages[page].title
   $('#q').placeholder = pages[page].hint
   $('#q').value = query.q
   renderList()
@@ -86,15 +87,15 @@ function onClick(event) {
   const name = crop || el.closest('[data-crop]')?.dataset.crop
   if (name) {
     const item = catalog.crops.find(c => c.name === name)
-    show(item.icon + ' ' + name, detail(plan(item,query.t,query.wet)))
+    show(sprite(name) + name, detail(plan(item,query.t,query.wet)))
   }
 }
 
-$('#help').addEventListener('click', () => show('谷间日历',`
+$('#help').addEventListener('click', () => show(sprite('星之果实') + '谷间日历',`
   <p>直接选择年份、季节和日期，或点日历跳转。日期仅用于试算，刷新后回到第 1 年春 15 日。手册不读取存档，不保存或上传查询内容。</p>
   <h3>露天种植</h3><p>播种当天浇水，过一晚算一天。默认每天浇水、及时采收，无加速肥和农业学家加成。临水选项影响未碾米和芋头。皮埃尔筛选按当年常规货架，不保证当天开门。</p>
   <p>净收益按一次播种全部普通品质收成减一次种子费，不计随机增产、职业、加工或补种。未知成本显示横线。</p>
-  <h3>资料范围</h3><p>收录原版 1.6 主要作物、野种、常见钓点、部分最爱礼物和主要节日。未涵盖温室、模组、特殊任务及全部解锁条件。</p>`))
+  <h3>资料范围</h3><p>收录原版 1.6 主要作物、野种、常见钓点、部分最爱礼物和主要节日。未涵盖温室、模组、特殊任务及全部解锁条件。</p><p class="muted">游戏美术 © ConcernedApe · <a href="https://github.com/ffffhx/stardew-valley-assets" target="_blank" rel="noreferrer">素材来源</a></p>`))
 
 async function start() {
   try {

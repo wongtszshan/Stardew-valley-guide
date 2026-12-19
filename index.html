@@ -3,18 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fcfaf3">
+<meta name="theme-color" content="#56bdf1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>谷间日历 · 星露谷物语助手</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/mobile.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
-<header><div><span class="brand"><svg width="37" height="37" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#22563f"/><path fill="#fbd482" d="M6 26Q18 17 30 26V29H6Z"/><path d="M18 24V14" stroke="#c2e28f" stroke-width="2"/><path fill="#c2e28f" d="M18 16Q16 6 29 6Q28 17 18 16M18 20Q7 21 6 11Q17 10 18 20"/></svg>谷间日历</span><nav></nav><button class="action" id="help">使用说明</button></div></header>
-
+<div class="panorama" aria-hidden="true"><canvas></canvas></div>
+<header>
+  <div>
+    <span class="brand"><img src="assets/icon-192.png" alt="">谷间日历</span>
+    <nav aria-label="手册分类"></nav>
+    <button id="help" aria-label="使用说明">?</button>
+  </div>
+</header>
 <main>
   <div id="hero">
-    <canvas width="480" height="96" aria-hidden="true"></canvas>
+
     <small id="kicker"></small>
     <h1 id="date">谷间日历</h1>
     <div class="group" id="controls"></div>
@@ -31,7 +40,7 @@
     <aside></aside>
   </div>
 </main>
-<footer>谷间日历　·　星露谷物语 1.6 非官方助手　 ·　只读手册 · 不保存查询　<a href="https://zh.stardewvalleywiki.com/农作物" target="_blank" rel="noopener">中文维基</a>　<a href="https://stardewvalleywiki.com/Crops" target="_blank" rel="noopener">English Wiki</a></footer>
+<footer>谷间日历　·　星露谷物语 1.6 非官方助手　 ·　只读手册 · 图像 © ConcernedApe　<a href="https://zh.stardewvalleywiki.com/农作物" target="_blank" rel="noopener">中文维基</a>　<a href="https://stardewvalleywiki.com/Crops" target="_blank" rel="noopener">English Wiki</a></footer>
 <dialog aria-labelledby="dialog-title"></dialog>
 </body>
 </html>

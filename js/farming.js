@@ -1,3 +1,4 @@
+import { sprite } from './sprites.js'
 import { season, year, day, stamp, week } from './calendar.js'
 import { chips, select, empty, wiki } from './ui.js'
 
@@ -26,7 +27,7 @@ function row(c, t) {
   const source = c.local ? `${c.seedPrice}g · 皮埃尔` : c.source
   const crosses = c.count && season(c.first) !== season(t)
   return `<tr class="${c.count ? '' : 'dead'}" data-crop="${c.name}">
-    <td><div class="row"><i>${c.icon}</i><div><button>${c.name}</button><small>${source}</small></div></div></td>
+    <td><div class="row"><i>${sprite(c.name)}</i><div><button>${c.name}</button><small>${source}</small></div></div></td>
     <td><strong>${c.count ? stamp(c.first) : '来不及'}</strong>
       <small>${c.days} 天${crosses ? ' · 跨季' : ''}</small></td>
     <td>${c.count ? c.count + ' 次' : '—'}<small>${c.regrow ? '每 ' + c.regrow + ' 天' : '需补种'}</small></td>

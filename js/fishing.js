@@ -1,3 +1,4 @@
+import { sprite } from './sprites.js'
 import { season } from './calendar.js'
 import { chips, select, empty, wiki } from './ui.js'
 
@@ -18,7 +19,7 @@ export function fishing({ fish }, query) {
     + select('weather', ['不限天气','晴天','雨天'], query.weather)
     + select('area', areas, query.area) + select('hour', hours, query.hour)
   const rows = fish.filter(f => matches(f, query)).map(f =>
-    `<div class="item line"><div><b>${wiki(f.name)}</b>　<small>${f.location}</small>
+    `<div class="item line fish"><i>${sprite(f.name)}</i><div class="stretch"><b>${wiki(f.name)}</b>　<small>${f.location}</small>
     <p>${clock(f.start)} – ${clock(f.end)}</p></div>
     <div><span class="tag">${f.weather === '全' ? '任意天气' : f.weather + '天'}</span>
     <p>${f.seasons === '全' ? '四季' : f.seasons}</p></div></div>`)

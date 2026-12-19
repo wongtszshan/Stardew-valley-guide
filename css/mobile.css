@@ -1,50 +1,74 @@
-@media(max-width:920px){.layout{grid-template-columns:1fr}
-aside{grid-template-columns:1fr 1fr}
-nav button{padding:9px}
-#hero:before{background:linear-gradient(90deg,#fff5d9 5%,#fff5d9ed 25%,transparent 75%)}
+@media(max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr) 286px;gap:18px}
+  section{padding:18px}
+  main,header div{padding-inline:19px}
+  nav button{padding:6px 11px}
+  .hide{display:none}
+  #hero{padding-left:5px}
 }
-
-@media(max-width:680px){main,header div,footer{padding-left:12px;padding-right:12px}
-header div{height:58px}
-.brand{font-size:18px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:3;background:#fffefb;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:0}
-nav button{flex-direction:column;font-size:12px;gap:2px;padding:7px 11px}
-footer{padding-bottom:110px}
-#hero{padding:18px 14px 14px;margin:12px 0;border-radius:15px}
-canvas{right:-54px;height:100%}
-#hero:before{background:linear-gradient(90deg,#fff5d9 0%,#fff5d9ea 35%,transparent 85%)}
-h1{font-size:25px;margin:5px 0 20px}
-#hero button{padding:7px 10px;font-size:13px}
-section{padding:14px 11px}
-h2{font-size:18px}
-input{width:116px}
-#filters{gap:5px;margin:12px 0}
-#filters button,select{font-size:12px;padding:7px}
-td,th{padding:11px 3px;font-size:12px}
-td strong{font-size:14px}
-td small{font-size:11px}
-td button{font-size:14px}
-.row{gap:6px}
-i{width:32px;height:36px;font-size:21px}
-.hide{display:none}
-aside{grid-template-columns:1fr}
-.layout{gap:12px}
-.tag{padding:3px 5px}
-td:first-child{width:36%}
-td small{max-width:95px}
-.muted{font-size:12px}
-}
-
-
-@media(max-width:680px){
- #hero .group{gap:4px}
- #hero select,#hero button{font-size:13px;padding:8px 6px}
- nav button{flex:1;justify-content:center}
- dialog{padding:16px}
+@media(max-width:865px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .brand{font-size:22px;gap:6px}
+  .brand img{width:40px;height:40px}
+  nav button{font-size:14px;gap:4px;padding:7px}
+  nav .sprite{font-size:24px}
 }
 @media(max-width:680px){
- #controls input{width:48px;padding:7px 3px;font-size:14px}
- #controls label{font-size:12px}
- #controls select{max-width:72px}
- #controls button{min-width:28px}
+  main,header div{padding-inline:12px}
+  header div{height:59px}
+  .brand{font-size:21px}
+  .brand img{width:36px;height:36px}
+  #help{width:34px;height:34px;font-size:20px}
+  nav{position:fixed;z-index:4;bottom:0;left:0;right:0;background:#a45829;border-top:3px solid #602e21;box-shadow:inset 0 3px #ffb54d,0 -3px #572d1e44;gap:5px;padding:8px 7px calc(9px + env(safe-area-inset-bottom))}
+  nav button{flex:1;justify-content:center;padding:7px 0;gap:4px;font-size:13px}
+  .panorama{height:240px}
+  #hero{height:165px;padding:10px 0 0 6px}
+  #kicker{font-size:13px;letter-spacing:0}
+  h1{font-size:32px;margin:7px 0 25px}
+  #controls{gap:4px;padding:4px;max-width:calc(100% - 4px)}
+  #controls label{font-size:13px}
+  #controls input{width:45px}
+  #controls input,#controls select{font-size:14px;padding:4px}
+  #controls button{width:30px}
+  .layout,aside{gap:17px;grid-template-columns:minmax(0,1fr)}
+  section{padding:17px 14px}
+  h2{font-size:18px;gap:5px}
+  h2 .sprite{font-size:26px}
+  #q{width:116px;font-size:13px;padding:6px}
+  #filters{gap:5px;margin:12px 0}
+  #filters button,#filters select{font-size:12px;padding:7px 8px}
+  .summary,.muted{font-size:12px}
+  td,th{font-size:12px;padding:10px 2px}
+  th{white-space:nowrap}
+  td strong,td button{font-size:14px}
+  td small{font-size:11px;max-width:76px;overflow-wrap:anywhere}
+  td:first-child{width:36%}
+  td:nth-child(2){width:23%}
+  td:nth-child(3){width:19%}
+  td:last-child,th:last-child{text-align:right}
+  .row{gap:5px}
+  i{width:34px;height:36px}
+  i .sprite{font-size:28px}
+  .tag{font-size:12px;padding:3px 4px}
+  .item a{font-size:15px}
+  .resident,.fish{gap:9px}
+  .resident{align-items:flex-start}
+  .frame{padding:2px 2px 0}
+  .frame .portrait{font-size:60px}
+  .item small{font-size:12px}
+  .presents{gap:4px}
+  .gift{font-size:12px;padding:2px 4px}
+  .gift .sprite{font-size:21px}
+  footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
+}
+@media(max-width:370px){
+  section{padding-inline:11px}
+  td strong,td button{font-size:12px}
+  td small{max-width:59px;font-size:10px}
+  .row{gap:3px}
+  .row i{width:30px;height:32px}
+  .tag{font-size:11px}
+  nav button{font-size:12px}
+  #filters button{padding-inline:6px}
 }
