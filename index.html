@@ -1,0 +1,316 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fcfaf3"><title>谷间日历 · 星露谷物语助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ee;color:#243e32;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;--leaf:#236047;--line:#e6e8dd;--soft:#e5f0dc;--sub:#637666}
+header{background:#fffef9;border-bottom:1px solid var(--line)}main,header div,footer{max-width:1152px;margin:auto;padding:0 24px}
+header div,nav,.line,.group,.row,.brand{display:flex;align-items:center}header div,.line{justify-content:space-between}header div{height:74px}
+.brand{gap:10px;font-size:21px;font-weight:850;letter-spacing:1px}nav,.group{gap:6px;flex-wrap:wrap}
+button,input,select{font:inherit;color:inherit;border:1px solid #dae1d5;border-radius:10px;padding:9px 14px;background:#fffef9;min-width:0}
+button,select{cursor:pointer}button{border-color:transparent;font-weight:600;background:transparent}button:hover,button.on{background:var(--soft);color:var(--leaf)}button:active{transform:translateY(1px)}nav button{display:flex;align-items:center;gap:8px;padding:10px 18px}
+svg{vertical-align:middle;flex:none}.solid,.solid:hover,button.active{background:var(--leaf);color:white}.solid:hover{filter:brightness(1.12)}
+#hero{position:relative;overflow:hidden;isolation:isolate;border-radius:21px;background:#d9eef2;margin:24px 0 20px;padding:27px 32px;box-shadow:inset 0 0 0 1px #294b3220}
+canvas{height:100%;position:absolute;right:0;top:0;z-index:-2;image-rendering:pixelated}#hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff5d9 1%,#fff5d9ed 22%,#fff5d900 61%)}
+#hero small{color:#476246;font-weight:bold;letter-spacing:1px}h1{margin:4px 0 14px;font-size:34px;line-height:1.35}h2,h3,p{margin:0}h2{font-size:21px}h3{font-size:17px}small,.muted,footer{color:var(--sub);font-size:13px}#hero button:not(.solid){background:#fffef9da;border:1px solid #8c925749}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:20px;align-items:start}section,dialog{background:#fffefb;border:1px solid var(--line);box-shadow:0 4px 10px #3b4a3005;border-radius:18px;padding:21px}aside{display:grid;gap:16px}
+#filters{margin:16px 0 10px}#filters button,select,input{padding:7px 10px;font-size:14px}input{width:150px}#filters button:not(.on){background:#f5f5ef}#filters button:hover{box-shadow:inset 0 0 0 1px #9aaf94}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th{font-size:12px;color:var(--sub);background:#f5f6ef;padding:9px 6px;font-weight:500}td{padding:13px 6px;border-bottom:1px solid #edefe6}tbody tr{cursor:pointer}tbody tr:hover{background:#f8faef}td small,.row small{display:block;font-size:12px}td strong{color:var(--leaf);font-size:16px}td button{padding:0;text-align:left}i{display:inline-grid;place-items:center;font-style:normal;width:42px;height:42px;background:#f7f2df;border-radius:12px;font-size:25px;flex:none}.row{gap:11px}
+.tag{display:inline-block;color:#356546;background:#eaf3df;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:600}.warn{color:#a44f23;background:#fff0d9}.dead{opacity:.65}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:14px 0 7px;text-align:center}.cal button{padding:6px 0 10px;position:relative;font-size:14px;font-weight:500}.cal small{padding-bottom:4px;font-size:12px}.dots{display:flex;gap:2px;position:absolute;bottom:4px;left:0;right:0;justify-content:center}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;vertical-align:middle;margin:0 2px}.b{background:#ea8b80}.e{background:#e6b139}.h{background:#5aaa91}
+.note{padding-top:14px}.item{padding:15px 0;border-bottom:1px solid var(--line)}.item:last-child{border:none}.item p,.note p{margin-top:5px;font-size:14px}.empty{padding:26px 0;color:var(--sub)}a{color:var(--leaf)}footer{padding-top:24px;padding-bottom:38px}dialog{width:min(440px,94vw);color:inherit;max-height:90dvh}dialog::backdrop{background:#152e2666}dialog p,dialog .group,dialog h3{margin:12px 0}dialog input{width:88px}.cross{font-size:22px;padding:0 9px}.action{background:#f3f5ec;font-size:13px;padding:6px 10px}.alert{background:#fff3d8;padding:10px;border-radius:10px;margin-top:12px;font-size:14px}summary{cursor:pointer}details{margin-top:14px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}nav button{padding:9px}#hero:before{background:linear-gradient(90deg,#fff5d9 5%,#fff5d9ed 25%,transparent 75%)}}
+@media(max-width:680px){main,header div,footer{padding-left:12px;padding-right:12px}header div{height:58px}.brand{font-size:18px}nav{position:fixed;bottom:0;left:0;right:0;z-index:3;background:#fffefb;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:0}nav button{flex-direction:column;font-size:12px;gap:2px;padding:7px 11px}footer{padding-bottom:110px}#hero{padding:18px 14px 14px;margin:12px 0;border-radius:15px}canvas{right:-54px;height:100%}#hero:before{background:linear-gradient(90deg,#fff5d9 0%,#fff5d9ea 35%,transparent 85%)}h1{font-size:25px;margin:5px 0 20px}#hero button{padding:7px 10px;font-size:13px}section{padding:14px 11px}h2{font-size:18px}input{width:116px}#filters{gap:5px;margin:12px 0}#filters button,select{font-size:12px;padding:7px}td,th{padding:11px 3px;font-size:12px}td strong{font-size:14px}td small{font-size:11px}td button{font-size:14px}.row{gap:6px}i{width:32px;height:36px;font-size:21px}.hide{display:none}aside{grid-template-columns:1fr}.layout{gap:12px}.tag{padding:3px 5px}td:first-child{width:36%}td small{max-width:95px}.muted{font-size:12px}}
+</style>
+<header><div><span class="brand"><svg width="37" height="37" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#22563f"/><path fill="#fbd482" d="M6 26Q18 17 30 26V29H6Z"/><path d="M18 24V14" stroke="#c2e28f" stroke-width="2"/><path fill="#c2e28f" d="M18 16Q16 6 29 6Q28 17 18 16M18 20Q7 21 6 11Q17 10 18 20"/></svg>谷间日历</span><nav></nav><button class="action" onclick="help()">使用说明</button></div></header>
+<main><div id="hero"><canvas width="480" height="96" aria-hidden="true"></canvas><small id="kicker"></small><h1 id="date"></h1><div class="group"><button onclick="move(-1)" aria-label="上一天">‹</button><button onclick="picker()">调整日期 ▾</button><button class="solid" onclick="move(1)">下一天　›</button></div></div><div class="layout"><section><div class="line"><h2 id="title"></h2><input type="search" id="q" oninput="list()" aria-label="搜索"></div><div class="group" id="filters"></div><div id="results"></div></section><aside></aside></div></main>
+<footer>谷间日历　·　星露谷物语 1.6 非官方助手　 ·　仅保存在此浏览器　<a href="https://zh.stardewvalleywiki.com/农作物" target="_blank" rel="noopener">中文维基</a>　<a href="https://stardewvalleywiki.com/Crops" target="_blank" rel="noopener">English Wiki</a></footer>
+<dialog onclick="if(event.target===this&&event.clientX<this.getBoundingClientRect().left)this.close()"></dialog>
+<script>
+const seasons='春夏秋冬', names=['春季','夏季','秋季','冬季']
+const crops=`防风草 🥕 春 4 0 20 35
+土豆 🥔 春 6 0 50 80
+花椰菜 🥦 春 12 0 80 175
+青豆 🫛 春 10 3 60 40 皮埃尔·搭架
+甘蓝菜 🥬 春 6 0 70 110
+郁金香 🌷 春 6 0 20 30
+蓝爵 🪻 春 7 0 30 50
+草莓 🍓 春 8 4 100 120 复活节·春13
+胡萝卜 🥕 春 3 0 - 35 挖种子点
+咖啡豆 🫘 春夏 10 2 - 15 煤球精灵或旅行货车 4
+大黄 🌱 春 13 0 100 220 沙漠绿洲
+蒜 🧄 春 4 0 40 60 皮埃尔·第2年
+未碾米 🌾 春 8 0 40 30 皮埃尔·第2年
+上古水果 🫐 春夏秋 28 7 - 550 博物馆捐献古物种子
+甜瓜 🍈 夏 12 0 80 250
+蓝莓 🫐 夏 13 4 80 50 皮埃尔 3
+辣椒 🌶️ 夏 5 3 40 40
+番茄 🍅 夏 11 4 50 60
+啤酒花 🌿 夏 11 1 60 25 皮埃尔·搭架
+萝卜 🌱 夏 6 0 40 90
+虞美人 🌺 夏 7 0 100 140
+夏季亮片 🌼 夏 8 0 50 90
+红叶卷心菜 🥬 夏 9 0 100 260 皮埃尔·第2年
+杨桃 ⭐ 夏 13 0 400 750 沙漠绿洲
+夏南瓜 🥒 夏 6 3 - 45 挖种子点
+芋头 🍠 夏 10 0 - 100 姜岛商人
+菠萝 🍍 夏 14 7 - 300 姜岛商人
+小麦 🌾 夏秋 4 0 10 25
+玉米 🌽 夏秋 14 4 150 50
+向日葵 🌻 夏秋 8 0 200 80 皮埃尔（Joja更便宜）
+南瓜 🎃 秋 13 0 100 320
+蔓越莓 🍒 秋 7 5 240 75 皮埃尔 2
+茄子 🍆 秋 5 5 20 60
+小白菜 🥬 秋 4 0 50 80
+葡萄 🍇 秋 10 3 60 80 皮埃尔·搭架
+苋菜 🌿 秋 7 0 70 150
+山药 🍠 秋 10 0 60 160
+玫瑰仙子 🌸 秋 12 0 200 290
+洋蓟 🌱 秋 8 0 30 160 皮埃尔·第2年
+甜菜 🌱 秋 6 0 20 100 沙漠绿洲
+西蓝花 🥦 秋 8 4 - 70 挖种子点
+宝石甜莓 💎 秋 24 0 1000 3000 旅行货车·春夏购稀有种子
+霜瓜 🍈 冬 7 0 - 60 挖种子点
+春季野种 🌱 春 7 0 - - 采集制作
+夏季野种 🌱 夏 7 0 - - 采集制作
+秋季野种 🌱 秋 7 0 - - 采集制作
+冬季野种 🌱 冬 7 0 - - 采集制作`.split('\n').map(line=>{
+const [name,icon,s,g,r,c,p,shop='皮埃尔',qty=1]=line.split(' ')
+return {name,icon,s,g:+g,r:+r,c:+c,p:+p,shop,qty:+qty}
+})
+const fishes=`太阳鱼 春夏 河流 6 19 晴
+鲶鱼 春秋 河流 6 24 雨
+西鲱 春夏秋 河流 9 26 雨
+鲷鱼 全 河流 18 26
+小嘴鲈鱼 春秋 镇河/森林池塘 6 26
+大嘴鲈鱼 全 山湖 6 19
+鲤鱼 春夏秋 山湖 6 26
+大头鱼 全 山湖 6 26
+鲢鱼 全 山湖/森林河 6 26
+沙丁鱼 春秋冬 海洋 6 19
+鳀鱼 春秋 海洋 6 26
+鲱鱼 春冬 海洋 6 26
+比目鱼 春夏 海洋 6 20
+鳗鱼 春秋 海洋 16 26 雨
+大比目鱼 春夏冬 海洋 6 11
+大比目鱼 春夏冬 海洋 19 26
+金枪鱼 夏冬 海洋 6 19
+红鲷鱼 夏秋 海洋 6 19 雨
+罗非鱼 夏秋 海洋 6 14
+河豚 夏 海洋 12 16 晴
+章鱼 夏 海洋 6 13
+超级海参 夏秋 海洋 18 26
+虹鳟鱼 夏 河流/山湖 6 19 晴
+狗鱼 夏冬 河流/森林池塘 6 26
+鲟鱼 夏冬 山湖 6 19
+鲑鱼 秋 河流 6 19
+虎纹鳟鱼 秋冬 河流 6 19
+大眼鱼 秋 河流/山湖/森林池塘 12 26 雨
+海参 秋冬 海洋 6 19
+长鳍金枪鱼 秋冬 海洋 6 11
+长鳍金枪鱼 秋冬 海洋 18 26
+鱿鱼 冬 海洋 18 26
+河鲈 冬 河流/山湖/森林池塘 6 26
+蛇齿单线鱼 冬 河流/山湖 6 26
+午夜鲤鱼 秋冬 山湖/森林池塘 22 26
+木跃鱼 全 秘密森林 6 26
+鲶鱼 春夏秋 秘密森林 6 24 雨
+沙鱼 全 沙漠 6 20
+蝎鲤鱼 全 沙漠 6 20
+鬼鱼 全 矿井20或60层 6 26
+石鱼 全 矿井20层 6 26
+冰柱鱼 全 矿井60层 6 26
+岩浆鳗鱼 全 矿井100层 6 26
+史莱姆鱼 全 突变虫穴 6 26
+鲤鱼 全 下水道 6 26`.split('\n').map(l=>l.split(' '))
+const people=`刘易斯 春 7 辣椒 绿茶 秋日恩赐 琉璃山药
+文森特 春 10 葡萄 粉红蛋糕 蜗牛 姜汁汽水
+海莉 春 14 向日葵 椰子 粉红蛋糕 水果沙拉
+潘姆 春 18 防风草 啤酒 淡啤酒 仙人掌果实
+谢恩 春 20 辣椒 啤酒 披萨 爆炒青椒
+皮埃尔 春 26 炸鱿鱼
+艾米丽 春 27 紫水晶 海蓝宝石 绿宝石 红宝石 布料 翡翠 黄水晶 羊毛
+肯特 春 4 烤榛子 意式蕨菜炖饭
+贾斯 夏 4 玫瑰仙子 粉红蛋糕 葡萄干布丁
+格斯 夏 8 橙子 钻石 鱼肉卷 法式田螺
+玛鲁 夏 10 草莓 花椰菜 电池组 钻石 金锭 铱锭
+亚历克斯 夏 13 完美早餐 鲑鱼晚餐
+山姆 夏 17 仙人掌果实 披萨 枫糖棒 虎眼石
+德米特里厄斯 夏 19 草莓 冰淇淋 豆类火锅 大米布丁
+矮人 夏 22 紫水晶 海蓝宝石 黄水晶 绿宝石 翡翠 红宝石 万象晶球
+威利 夏 24 南瓜 鲶鱼 鲟鱼 章鱼 海参 蜂蜜酒 钻石
+雷欧 夏 26 芒果 鸭毛 鸵鸟蛋 芋头汤
+潘妮 秋 2 甜瓜 虞美人 钻石 绿宝石 沙鱼
+艾利欧特 秋 5 石榴 鸭毛 龙虾 墨鱼汁 蟹黄糕
+乔迪 秋 11 钻石 巧克力蛋糕 煎鳗鱼 松脆鲈鱼
+阿比盖尔 秋 13 紫水晶 南瓜 河豚 巧克力蛋糕 黑莓脆皮饼
+桑迪 秋 15 黄水仙 甜豌豆 番红花 芒果糯米饭
+玛妮 秋 18 钻石 粉红蛋糕 南瓜派 农夫午餐
+罗宾 秋 21 桃子 意大利面 羊奶酪
+乔治 秋 24 韭葱 炒蘑菇
+科罗布斯 冬 1 虚空蛋 虚空蛋黄酱 南瓜 野山葵 钻石 铱锭
+莱纳斯 冬 3 椰子 山药 仙人掌果实 蓝莓千层酥 湖鱼汤
+卡洛琳 冬 7 夏季亮片 绿茶 鱼肉卷 热带咖喱
+塞巴斯蒂安 冬 10 生鱼片 冰封泪滴 黑曜石 南瓜汤 虚空蛋
+哈维 冬 14 咖啡 腌菜 松露油 果酒 巨无霸餐
+法师 冬 17 紫蘑菇 太阳精华 虚空精华 超级海参
+艾芙琳 冬 20 郁金香 甜菜 玫瑰仙子 钻石 巧克力蛋糕
+莉亚 冬 23 沙拉 羊奶酪 松露 果酒 罂粟籽松糕
+克林特 冬 26 紫水晶 海蓝宝石 黄水晶 绿宝石 翡翠 红宝石 金锭 铱锭`.split('\n').map(l=>l.split(' '))
+function landscape(s){
+ const ctx=document.querySelector('canvas').getContext('2d')
+ let seed=193
+ function rnd(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+ function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ function blob(x,y,w,h,c){for(let i=-h;i<=h;i++){let k=Math.round(w*Math.sqrt(1-i*i/h/h));box(x-k,y+i,2*k+1,1,c)}}
+ let [sky,hill,far,grass,light,dark,leaves,top]=[
+ ['#a6daef','#8cbb90','#81b5bc','#abcd68','#dbe785','#498257','#83b951','#b9d961'],
+ ['#80cfef','#69b496','#74a8bb','#8ec951','#cbdf63','#286950','#54a04c','#9bcd52'],
+ ['#ffdaae','#cca873','#bca0a1','#e8b85d','#fce290','#98532e','#df7137','#ffb540'],
+ ['#b8d6ed','#c5dfee','#9ab9d0','#edf6ff','#ffffff','#47717a','#63999e','#f3ffff']][s]
+ box(0,0,480,96,sky);blob(351,21,11,11,'#fff6c3')
+ for(let i=0;i<11;i++){let x=rnd(480),y=6+rnd(30);for(let j=0;j<6;j++)blob(x+rnd(29),y-rnd(4),4+rnd(8),2+rnd(4),'#fffdf0')}
+ for(let x=0;x<480;x++){
+ let y=42+Math.sin(x/19)*9+Math.sin(x/9)*3
+ box(x,y,1,55,far);box(x,51+Math.cos(x/26)*6,1,44,hill)
+ }
+ for(let x=0;x<480;x+=4){let y=60-rnd(7);blob(x,y,5,5,dark);blob(x,y-2,4,3,leaves)}
+ box(0,62,480,34,grass)
+ for(let i=0;i<600;i++)box(rnd(480),62+rnd(34),1+rnd(4),1,i%2?light:hill)
+ for(let y=0;y<30;y++)box(391-y*1.6,69+y,12+y,1,'#edca88')
+ function tree(x,y,h){
+ blob(x,y,12,2,hill);box(x-2,y-h,5,h,'#754a34');box(x-1,y-h,2,h,'#b47744')
+ for(let i=0;i<15;i++){let a=x+rnd(22)-11,b=y-h+7-rnd(19);blob(a,b,9,9,dark);blob(a,b-3,9,8,leaves);blob(a-3,b-7,5,4,top)}
+ }
+ tree(450,67,29);tree(326,66,21)
+ const wood='#733f32',cream='#ffe9b0'
+ box(368,45,58,27,wood);box(370,46,54,24,'#ce6042')
+ for(let x=371;x<424;x+=4)box(x,47,1,23,'#ab4933')
+ box(409,23,7,15,wood);box(408,23,9,3,'#a75540')
+ for(let i=0;i<23;i++){box(361+i,48-i,71-2*i,1,wood);if(i>2)box(363+i,48-i,67-2*i,1,i%4?'#bf4935':'#f17c49');box(367+i,48-i,44-2*i,1,cream);if(i<20)box(370+i,48-i,38-2*i,1,'#db7144')}
+ box(384,37,10,10,cream);box(386,39,6,6,wood)
+ for(let x of [369,406,423])box(x,49,2,22,cream)
+ box(379,51,20,21,cream);box(381,53,16,19,wood)
+ for(let i=0;i<16;i++){box(381+i,54+i,1,2,cream);box(396-i,54+i,1,2,cream)}
+ box(412,53,8,10,cream);box(413,54,6,7,'#538187');box(415,54,1,7,cream)
+ for(let x of [268,418]){for(let y of [72,77]){box(x,y,95,3,wood);box(x,y,95,1,cream)}for(let j=0;j<94;j+=12){box(x+j,69,4,13,wood);box(x+j,69,3,11,'#dda863');box(x+j,69,4,2,cream)}}
+ tree(302,80,30);tree(477,84,31)
+ for(let j=0;j<65;j++){let x=285+rnd(195),y=82+rnd(14);if(x>353&&x<422)continue;box(x,y,1,4,dark);box(x-1,y,3,2,['#fff9d8','#ff9873','#fff285'][j%3])}
+}
+const $=s=>document.querySelector(s),modal=$('dialog'),query=$('#q')
+let state={day:14,plots:[]},saved=true
+try{Object.assign(state,JSON.parse(localStorage.getItem('valley1')||'{}'))}catch{saved=false}
+let page=0,mode=0,sort=0,water=false,weather=0,area=0,hour=-1
+const season=t=>Math.floor(t/28)%4,year=t=>Math.floor(t/112)+1,day=t=>t%28+1,stamp=t=>seasons[season(t)]+' '+day(t)+' 日',week=t=>'一二三四五六日'[t%7]
+const tabs=['种植规划','钓鱼','居民送礼','我的田地']
+const paths=['M12 21v-7C12 7 16 4 22 4Q22 14 12 14Q2 14 2 6Q12 6 12 14','M6 12Q16 1 23 12Q16 23 6 12L2 17V7L6 12M17 11h.2','M3 10h18v11H3zM2 6h20v4H2zM12 21V6Q5 6 6 3Q8 0 12 6Q16 0 18 3Q19 6 12 6','M2 11L12 3L22 11M5 9V21H19V9M10 21V14H14V21']
+const events={'春13':'复活节 · 可买草莓种子','春24':'花舞节','夏11':'夏威夷宴会','夏28':'月光水母起舞','秋16':'星露谷展览会','秋27':'万灵节','冬8':'冰雪节','冬15':'夜市开始 · 至 17 日','冬25':'冬日星盛宴'}
+const eventAt=t=>events[seasons[season(t)]+day(t)],birthday=t=>people.find(([n,s,d])=>s===seasons[season(t)]&&+d===day(t)&&(n!=='肯特'||year(t)>1))
+function plan(c,t,wet=false){
+ const g=wet&&c.name==='未碾米'?6:wet&&c.name==='芋头'?7:c.g
+ let end=t-day(t)+28
+ while(c.s.includes(seasons[season(end+1)]))end+=28
+ const first=t+g,last=end-g,dates=[]
+ if(c.s.includes(seasons[season(t)]))for(let a=first;a<=end;a+=c.r||g)dates.push(a)
+ return {...c,g,first,last,dates,end,ok:dates.length>0,local:c.shop.startsWith('皮埃尔')&&(year(t)>1||!c.shop.includes('第2年')),profit:(c.qty*c.p*(c.r?dates.length:1)-c.c)}
+}
+function upcoming(){return state.plots.flatMap((p,i)=>plan(crops[p.id],p.t,p.wet).dates.filter((_,j)=>!j||crops[p.id].r||p.repeat).map(t=>({...p,i,t}))).sort((a,b)=>a.t-b.t)}
+function move(n){setDay(Math.max(0,state.day+n))}
+function setDay(t){state.day=t;modal.close();mode=0;query.value='';render()}
+function tab(i){page=i;mode=0;query.value='';render()}
+function render(){
+ try{localStorage.setItem('valley1',JSON.stringify(state))}catch{saved=false}
+ let t=state.day,s=season(t),d=day(t),count=upcoming().filter(p=>p.t===t).length
+ $('nav').innerHTML=tabs.map((x,i)=>'<button class="'+(i===page?'on':'')+'" onclick="tab('+i+')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>'+x+'</button>').join('')
+ landscape(s)
+ $('#kicker').textContent='第 '+year(t)+' 年　/　星期'+week(t)+'　·　'+(d===28?'明天换季':'距换季还有 '+(29-d)+' 天')
+ $('#date').textContent=names[s]+' '+d+' 日'+(count?' · '+count+' 批待收':'')
+ $('#title').textContent=tabs[page]
+ query.hidden=page===3;query.placeholder=['搜索作物','搜索鱼名','搜人名或礼物'][page]||''
+ list();sidebar()
+ if(!saved)$('#kicker').textContent+=' · 进度无法保存'
+}
+function chips(labels){return labels.map((x,i)=>'<button class="'+(i===mode?'on':'')+'" onclick="mode='+i+';list()">'+x+'</button>').join('')}
+function select(options,v,key){return '<select aria-label="'+options[0]+'" onchange="'+(key==='hourIndex'?'hour=+this.value-1':key+'=+this.value')+';list()">'+options.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')+'</select>'}
+function list(){
+ let t=state.day,s=seasons[season(t)],q=query.value.trim(),f=$('#filters'),r=$('#results')
+ const empty='<div class="empty">没有匹配的结果，试试放宽筛选条件。</div>'
+ if(page===0){
+ let all=crops.filter(c=>c.s.includes(s)).map(c=>plan(c,t,water))
+ let match=all.filter(c=>c.ok)
+ f.innerHTML=chips(['来得及 '+match.length,'本季全部','皮埃尔','可连收'])+select(['默认排序','最快收成','最晚播种日','每株净收益 ↓'],sort,'sort')+(s==='春'||s==='夏'?'<button class="'+(water?'on':'')+'" onclick="water=!water;list();sidebar()">'+(water?'✓ ':'')+(s==='春'?'水稻':'芋头')+'临水</button>':'')
+ let rows=all.filter(c=>(mode===1||c.ok)&&(mode!==2||c.local)&&(mode!==3||c.r)&&[c.name,c.shop,c.name==='西蓝花'?'西兰花':'',c.name==='未碾米'?'水稻':''].join('').includes(q))
+ rows.sort((a,b)=>b.ok-a.ok||[b.local-a.local||a.g-b.g,a.g-b.g,a.last-b.last,0][sort])
+ if(sort===3)rows.sort((a,b)=>b.ok-a.ok||((isNaN(b.profit)?-Infinity:b.profit)-(isNaN(a.profit)?-Infinity:a.profit)))
+ let first=match.sort((a,b)=>a.first-b.first)[0]
+ let info=first?'今天播种，最快 <b>'+stamp(first.first)+'</b> 收获 · '+first.name:'今天新种的露天作物都赶不上了。可以准备下季种子。'
+ if(week(t)==='三')info+=' · 周三皮埃尔通常休息'
+ r.innerHTML='<div class="muted" style="margin:12px 0">'+info+'</div>'+(rows.length?'<table><thead><tr><th>作物 / 种子</th><th>首次收获</th><th>种一次</th><th class="hide">每株净收益</th><th>最晚播种</th></tr></thead><tbody>'+rows.map(c=>{
+ let id=crops.findIndex(a=>a.name===c.name),fn='detail('+id+')'
+ return '<tr class="'+(c.ok?'':'dead')+'" onclick="'+fn+'"><td><div class="row"><i>'+c.icon+'</i><div><button>'+c.name+'</button><small>'+(c.local?(c.c+'g · 皮埃尔'):c.shop)+'</small></div></div></td><td><strong>'+(c.ok?stamp(c.first):'来不及')+'</strong><small>'+c.g+' 天'+(c.ok&&season(c.first)!==season(t)?' · 跨季':'')+'</small></td><td>'+(c.ok?(c.r?c.dates.length:1)+' 次':'—')+'<small>'+(c.r?'每 '+c.r+' 天':'需补种')+'</small></td><td class="hide">'+(c.ok&&!isNaN(c.profit)?c.profit+'g':'—')+'</td><td><span class="tag '+(c.last-t<=1?'warn':'')+'">'+(c.last===t?'今天截止':stamp(c.last))+'</span></td></tr>'
+ }).join('')+'</tbody></table>':(!match.length&&!mode?'<button class="on" onclick="mode=1;list()">查看本季播种截止日</button>':empty))
+ +'<p class="note muted">点作物查看每次收获日期、补种和收益。默认每天浇水，无加速。连收次数算到最后一个适生季结束。</p>'
+ }else if(page===1){
+ let areas=['全部地点','河','山湖','海洋','池塘','秘密森林','沙漠','矿井','下水道','突变虫穴']
+ f.innerHTML=chips(['当季','四季'])+select(['不限天气','晴天','雨天'],weather,'weather')+select(areas,area,'area')+select(['全天',...Array.from({length:20},(_,i)=>clock(i+6))],hour+1,'hourIndex')
+ let rows=fishes.filter(([n,se,a,l,h,w])=>(mode||se==='全'||se.includes(s))&&(!area||a.includes(areas[area]))&&(!weather||!w||w==='晴雨'[weather-1])&&(hour<0||(+l<=hour+6&&+h>hour+6))&&(n+a).includes(q))
+ r.innerHTML='<small>常见钓点 · 结束时间不含在内，凌晨按前一游戏日计算。</small>'+(rows.length?rows.map(([n,se,a,l,h,w])=>'<div class="item line"><div><b>'+wiki(n)+'</b>　<small>'+a+'</small><p>'+clock(l)+' – '+clock(h)+'</p></div><div style="text-align:right"><span class="tag">'+(w?w+'天':'任意天气')+'</span><p>'+(se==='全'?'四季':se)+'</p></div></div>').join(''):empty)
+ }else if(page===2){
+ f.innerHTML=chips(['全部居民','本季生日','7 天内'])
+ const wait=([n,se,d])=>{let diff=(seasons.indexOf(se)*28+(+d)-1-t%112+112)%112;return n==='肯特'&&year(t+diff)<2?diff+112:diff}
+ r.innerHTML='<small>按生日临近排序 · 列出部分最爱，点名字查看完整喜好。</small>'+(people.filter(p=>p.join(' ').includes(q)&&(!mode||mode===1&&p[1]===s||mode===2&&wait(p)<7)).sort((a,b)=>wait(a)-wait(b)).map(p=>'<div class="item"><div class="line"><b>'+wiki(p[0])+'　<small>'+p[1]+' '+p[2]+' 日'+(p[0]==='肯特'?' · 第2年起':'')+'</small></b><span class="tag">'+(wait(p)?wait(p)+' 天后':'今天生日')+'</span></div><p>♡　'+p.slice(3).join('　')+'</p></div>').join('')||empty)
+ }else{
+ f.innerHTML=chips(['种植记录','待收日程'])
+ let next=upcoming().filter(p=>p.t>=t)
+ r.innerHTML=mode?(next.map(p=>'<div class="item">'+stamp(p.t)+'　'+crops[p.id].name+' × '+p.qty+(p.t===t?'　今天收获':'')+'</div>').join('')||'<p>没有待收作物。</p>'):(state.plots.map((p,i)=>{
+ let c=crops[p.id],a=next.find(x=>x.i===i)
+ return '<div class="item"><div class="line"><b>'+c.icon+' '+c.name+' × '+p.qty+'</b><button class="action" onclick="removePlot('+i+')">移除</button></div><p>第 '+year(p.t)+' 年 '+stamp(p.t)+' 播种'+(p.repeat?' · 收后补种':'')+(p.wet?' · 临水':'')+'</p><p>'+(a?'下次收获　'+stamp(a.t)+(a.t===t?' · 今天！':''):'收获期已过')+'</p></div>'
+ }).join('')||'<p class="empty">还没有记录。点作物名称，记下今天种了几株。</p>')
+ r.innerHTML+='<button class="solid" style="margin-top:16px" onclick="tab(0)">＋ 去记录种植</button>'
+ }
+}
+function clock(h){return (h>=24?'凌晨 ':'')+String(h%24).padStart(2,'0')+':00'}
+function wiki(n){return '<a target="_blank" rel="noopener" href="https://zh.stardewvalleywiki.com/'+n+'">'+n+' ↗</a>'}
+function calendar(t){
+ let start=t-day(t)+1,harvest=upcoming()
+ return '<div class="cal">'+[...'一二三四五六日'].map(x=>'<small>'+x+'</small>').join('')+Array.from({length:28},(_,i)=>{
+ let a=start+i,b=birthday(a),e=eventAt(a),h=harvest.filter(p=>p.t===a)
+ return '<button title="'+[b&&b[0]+'生日',e,...h.map(p=>crops[p.id].name)].filter(Boolean).join(' ')+'" class="'+(a===state.day?'active':'')+'" onclick="setDay('+a+')">'+(i+1)+'<span class="dots">'+(b?'<span class="dot b"></span>':'')+(e?'<span class="dot e"></span>':'')+(h.length?'<span class="dot h"></span>':'')+'</span></button>'
+ }).join('')+'</div><small><span class="dot b"></span> 生日　<span class="dot e"></span> 节日　<span class="dot h"></span> 收获</small>'
+}
+function sidebar(){
+ let t=state.day,d=day(t),s=season(t)
+ let tips=[]
+ if(s===0&&d>=15&&d<=18)tips.push(['覆盆子季','春 15–18 日，摇一摇挂着红果的灌木。'])
+ if(s===2&&d>=8&&d<=11)tips.push(['黑莓季','秋 8–11 日，可从灌木采摘黑莓。'])
+ if(d===28)tips.push(['明天换季','收完最后一批，跨季作物可以保留。'])
+ if(week(t)==='三')tips.push(['周三店休','社区中心修复前，皮埃尔通常不营业。'])
+ for(let j=0;j<8;j++){
+ let a=t+j,b=birthday(a),e=eventAt(a),prefix=j?stamp(a):'今天'
+ if(e)tips.push([prefix+' · '+e,''])
+ if(b)tips.push([prefix+' · '+b[0]+'生日','最爱 '+b.slice(3,6).join('、')])
+ }
+ let last=crops.filter(c=>c.s.includes(seasons[s])).map(c=>plan(c,t,water)).filter(c=>c.last>=t&&c.last<=t+3).sort((a,b)=>a.last-b.last)
+ $('aside').innerHTML='<section><div class="line"><h3>'+names[s]+'日历</h3><div><button class="action" onclick="move(-28)" '+(t<28?'disabled':'')+'>‹</button> <button class="action" onclick="move(28)">›</button></div></div>'+calendar(t)+'</section>'+(last.length?'<section style="background:#fff5dd"><h3>播种倒计时</h3>'+last.map(c=>'<div class="line note"><b>'+c.name+'</b><span class="tag warn">'+(c.last===t?'今天截止':stamp(c.last)+' 截止')+'</span></div>').join('')+'</section>':'')+(tips.length?'<section><h3>这几天别错过</h3>'+tips.map(([a,b])=>'<div class="note"><b>'+a+'</b><p class="muted">'+b+'</p></div>').join('')+'</section>':'')
+}
+function show(title,content){
+ modal.innerHTML='<div class="line"><h2>'+title+'</h2><button class="cross" aria-label="关闭" onclick="modal.close()">×</button></div>'+content
+ modal.showModal()
+}
+function picker(){
+ let t=state.day
+ show('调整游戏日期','<div class="group"><button class="action" onclick="move(-28)" '+(t<28?'disabled':'')+'>上季</button><b>第 '+year(t)+' 年 · '+names[season(t)]+'</b><button class="action" onclick="move(28)">下季</button></div>'+calendar(t)+'<hr style="border:1px solid #eee"><form onsubmit="event.preventDefault();setDay((+this.y.value-1)*112+(+this.s.value)*28+(+this.d.value)-1)"><div class="group">第<input type="number" name="y" min="1" max="999999" required value="'+year(t)+'">年<select name="s">'+names.map((n,i)=>'<option value="'+i+'" '+(season(t)===i?'selected':'')+'>'+n+'</option>').join('')+'</select><input style="width:66px" type="number" name="d" required min="1" max="28" value="'+day(t)+'">日</div><button class="solid">确定日期</button></form>')
+}
+function detail(id){
+ const c=plan(crops[id],state.day,water),wet=c.g!==crops[id].g
+ const profit=isNaN(c.profit)?'':c.profit+'g / 株'
+ show(c.icon+' '+c.name,'<p>'+c.s.split('').join('、')+'季　·　'+c.g+' 天成熟'+(wet?'（临水）':'')+(c.r?'　·　每 '+c.r+' 天再收':'')+'</p><p>种子来源　'+c.shop+(isNaN(c.c)?'':' '+c.c+'g')+'</p><p>最晚播种　'+stamp(c.last)+'</p>'+(c.ok?
+ '<h3>'+(c.r?'一次播种，可收 '+c.dates.length+' 次':'首次收获 '+stamp(c.first)+(c.dates.length>1?'，及时补种共 '+c.dates.length+' 轮':''))+'</h3><div class="group">'+c.dates.map(a=>'<span class="tag">'+stamp(a)+'</span>').join('')+'</div>'+(isNaN(c.p)?'':'<p>普通品质 '+c.p+'g / 个　每次按 '+c.qty+' 个计算</p>')+(profit?'<p>单次播种净收益　<b>'+profit+'</b></p>':'')+'<form onsubmit="event.preventDefault();addPlot('+id+','+wet+',this)"><div class="group">播种 <input type="number" name="qty" min="1" max="99999" value="1" required> 株</div>'+(!c.r&&c.dates.length>1?'<label><input type="checkbox" style="width:auto" name="repeat"> 每次收完当天补种</label>':'')+'<p><button class="solid">记入我的田地</button></p></form>':'<p class="alert">今天种已经赶不上，建议留种。</p>')+wiki(c.name))
+}
+function addPlot(id,wet,form){
+ state.plots.push({t:state.day,id,wet,repeat:!!form.elements.repeat?.checked,qty:+form.qty.value});modal.close();tab(3)
+}
+function removePlot(i){
+ show('移除这批记录？','<p>'+crops[state.plots[i].id].name+' 的这批收获提醒也会一起移除。</p><button class="solid" onclick="state.plots.splice('+i+',1);modal.close();render()">确定移除</button>')
+}
+function help(){
+ show('谷间日历','<p>先调整到存档里的日期。睡一晚就点一次「下一天」。日期和田地记录只存在本机浏览器，没有连接游戏存档。</p><h3>露天种植</h3><p>播种当天浇水，过一晚算一天。默认无加速肥、无农业学家加成，每天浇水并及时采收。临水开关只影响新计算的未碾米与芋头。皮埃尔筛选表示当年常规货架，不保证当天开门。</p><p>单株净收益按一次播种的全部收成计算，普通售价减一次种子费。不计随机增产、职业、加工或补种。未知成本显示横线。漏浇或晚收后日程可能偏早。</p><h3>速查范围</h3><p>收录四季主要作物和野种，不含果树、特殊任务、温室和模组。鱼类列常见水域，不含鱼王、特殊渔具或全部解锁条件。礼物为最爱节选，节日为主要活动。</p><p>数据参考星露谷物语 1.6 中英文维基 · '+wiki('农作物')+'　'+wiki('鱼类')+'　<a href="https://stardewvalleywiki.com/List_of_All_Gifts" target="_blank" rel="noopener">送礼表 ↗</a></p>')
+}
+render()
+</script></html>
