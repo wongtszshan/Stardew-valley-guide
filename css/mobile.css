@@ -138,3 +138,32 @@ dialog{
   .story-head .portrait{font-size:40px}
   #q:focus{font-size:16px}
 }
+
+@media(max-width:1060px){
+  #workshop{font-size:14px;padding:7px;margin-right:8px}
+  header nav button{font-size:13px;padding-inline:6px}
+  header .brand{font-size:20px;letter-spacing:0}
+}
+@media(min-width:681px) and (max-width:960px){
+  header nav{gap:5px}
+  header nav button{flex-direction:column}
+  header .brand{font-size:17px;gap:3px}
+  header .brand img{width:32px;height:32px}
+}
+@media(max-width:680px){
+  #workshop{font-size:14px;min-height:36px}
+  header nav button{font-size:12px;padding-inline:0}
+  .work-row{gap:8px;font-size:14px}
+  .work-copy>span,.work-intro{font-size:13px}
+  .work-row i .tool-pic.tall{font-size:16px}
+  .work-row .tag{white-space:normal;max-width:4.9em;text-align:center}
+  dialog{padding:16px}
+  dialog h2 .tool-pic{font-size:32px}
+  .batch button{padding:6px 8px}
+}
+@media(max-width:365px){
+  #workshop{font-size:13px;padding-inline:5px}
+  header .brand{font-size:17px;gap:3px}
+  header nav button{font-size:11px}
+  #q{width:102px}
+}

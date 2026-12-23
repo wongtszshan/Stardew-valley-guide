@@ -133,3 +133,30 @@ footer a{color:inherit;text-decoration-color:currentColor}
 .story details[open] p{background:#fff3d1;border-left:3px solid #ce8241;padding:9px 12px}
 .story small a,.see-story{font-size:13px}
 .see-story{margin:6px 0;padding:5px 9px}
+
+#workshop{margin-left:auto;margin-right:12px;white-space:nowrap;border-color:var(--rim);box-shadow:0 3px #6c3328}
+header nav{margin-left:auto}
+.work-intro{color:var(--sub);font-size:14px;margin:12px 0}
+.work-row{display:flex;text-align:left;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:2px dotted var(--rule);border-radius:0;box-shadow:none;padding:13px 0;font-weight:400}
+.work-row:hover{background:#ffdfa3}
+.work-copy{flex:1;min-width:0}
+.work-copy>*{display:block}
+.work-copy small{margin:3px 0}
+.work-copy>span{font-size:14px;color:#365a31}
+.tool-pic{font-size:30px}
+.tool-pic.tall{font-size:20px;height:2em}
+dialog h2 .tool-pic.tall{font-size:24px}
+dialog{overscroll-behavior:contain}
+.origin{color:var(--green)}
+.batch,.materials,.material,.machine-link{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.batch{padding-block:6px}
+.batch button,.material,.machine-link{font-size:14px}
+.batch button{padding:6px 10px}
+.batch strong{min-width:2ch;text-align:center}
+.material{padding:5px 7px;background:#ffdf9d}
+.material .tool-pic{font-size:21px}
+.material .tool-pic.tall{font-size:13px}
+.formula,.operation{padding:12px 0;border-top:2px dotted var(--rule)}
+.formula p{margin:6px 0;color:var(--sub);font-size:14px}
+.machine-link,.operation div{margin-top:7px}
+.operation div{font-size:13px}

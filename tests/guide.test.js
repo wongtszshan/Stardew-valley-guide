@@ -137,3 +137,36 @@ test('calendar restrictions preserve missable seasons, weekday rules, and year r
   assert.doesNotMatch(eventView({weather:1}),/塞巴斯蒂安 · 8 心/)
   assert.match(eventView({weather:2}),/塞巴斯蒂安 · 8 心/)
 })
+
+import { workshop, indexFor, detailFor } from '../js/workshop.js'
+const guide = {...db, workshop:JSON.parse(read('data/workshop.json'))}
+const index = indexFor(guide.workshop)
+test('catalog links, recipes, unlocks and sprite boundaries',()=>{
+  assert.equal(index.list.length,779)
+  assert.deepEqual([0,1,2].map(k=>guide.workshop.recipes.filter(r=>r.kind===k).length),[150,81,47])
+  for(const x of Object.values(index.byId)){
+    const [col,row,width]=x.pic
+    assert.ok(col>=0 && col<width && row>=0 && row<({10:8,24:39,8:20})[width],x.n)
+    const detail=detailFor(guide,x.id)
+    assert.doesNotMatch(detail.html+detail.title,/undefined|NaN|LocalizedText/)
+  }
+  for(const r of guide.workshop.recipes){
+    assert.ok(r.learn || index.byId[r.machine])
+    assert.ok(index.byId[r.out] && r.num>0)
+    for(const [id,n] of [...r.parts,...(r.alt||[])])assert.ok(index.byId[id] && n>0)
+  }
+})
+test('workshop quantities, reverse lookup, Chinese and English search',()=>{
+  const find=q=>workshop(guide,{q}).html
+  assert.match(find('Keg'),/小桶/)
+  assert.match(find('铱洒水器'),/铱制洒水器/)
+  assert.match(find('木材'),/小桶/)
+  assert.match(detailFor(guide,'621',10).html,/铁锭 × 10/)
+  assert.match(detailFor(guide,'685',3).html,/鱼饵 × 15/)
+  assert.match(detailFor(guide,'710').html,/铜锭 × 2/)
+  assert.match(detailFor(guide,'B:12').html,/果酒/)
+  assert.match(detailFor(guide,'454').html,/果酒/)
+  assert.match(detailFor(guide,'204').html,/第2年春28日/)
+  assert.ok(index.byId['145'].uses.some(r=>r.out==='227'))
+  assert.doesNotMatch(find('<script>'),/<script>/)
+})

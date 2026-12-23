@@ -1,4 +1,4 @@
-const files = ['crops', 'fish', 'villagers', 'festivals', 'stories']
+const files = ['crops', 'fish', 'villagers', 'festivals', 'stories', 'workshop']
 
 // Only fetch versioned handbook resources. Never send filter values.
 export async function loadCatalog() {

@@ -38,3 +38,9 @@
 日期按首段判断。from / until 使用从第一年春 1 日算起的零基日序，含首尾；skip 为每年重复的零基日序。seasons 限定季节，weekday / exceptDay 限定或排除星期。天气按事件所在地手动选择。未模拟商店营业、被节日占用的地图、每日 NPC 行程及玩家路线。
 
 参考 [游戏事件条件](https://github.com/ffffhx/stardew-valley-assets/tree/main/assets/Data/Events)、[任务](https://stardewvalleywiki.com/Quests)、[友谊](https://stardewvalleywiki.com/Friendship)、[居民](https://wiki.biligame.com/stardewvalley/居民)、[姜岛](https://zh.stardewvalleywiki.com/姜岛)。
+
+## 道具制作
+
+页面顶部的道具制作使用 `data/workshop.json`。物品 ID 保留原版对象编号，大型物件用 B: 前缀区分。类别占位符不计入 779 个条目。recipes 的 kind 分别为 0 制作、1 料理、2 机器加工，parts 储存单次消耗，num 是单次产量，alt 是可替代整组材料的职业配方。加工条目仅收常见用途，材料来源为节选。所有用量与详情访问历史仅在当前页面内存中计算。
+
+数据按 [1.6.15 数据表](https://github.com/ffffhx/stardew-valley-assets/tree/main/assets/Data) 中的 CraftingRecipes、CookingRecipes、Machines、Shops 和烹饪频道整理。核对 [打造](https://wiki.biligame.com/stardewvalley/打造)、[Crafting](https://stardewvalleywiki.com/Crafting)、[酱料女皇](https://stardewvalleywiki.com/The_Queen_of_Sauce) 和 [木桶](https://wiki.biligame.com/stardewvalley/木桶)。新增图集 springobjects、Objects_2 及从 Craftables 选取的 equipment 均来自同版本原作，© ConcernedApe。
