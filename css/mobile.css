@@ -33,22 +33,38 @@ dialog{
   nav .sprite{font-size:24px}
 }
 @media(max-width:680px){
-  /* Keep the rail full width. The button edges also need clearance when Safari reports zero insets. */
+  /* The standalone iOS viewport can report zero even on a rounded screen. */
   :root{
     --page-edge:12px;
-    --nav-edge:clamp(18px,5.6vw,26px);
-    --nav-bottom:max(18px,calc(9px + var(--safe-bottom)));
-    --nav-space:calc(80px + var(--nav-bottom));
+    --nav-edge:clamp(14px,5vw,28px);
+    --nav-bottom:max(20px, var(--safe-bottom));
+    --nav-space:calc(90px + var(--nav-bottom));
     scroll-padding-bottom:var(--nav-space);
   }
   header div{height:59px}
   .brand{font-size:21px}
   .brand img{width:36px;height:36px}
   #help{width:34px;height:34px;font-size:20px}
-  nav{position:fixed;z-index:4;bottom:0;left:0;right:0;background:#a45829;border-top:3px solid #602e21;box-shadow:inset 0 3px #ffb54d,0 -3px #572d1e44;gap:5px;
-    padding:8px calc(var(--nav-edge) + var(--safe-right)) var(--nav-bottom) calc(var(--nav-edge) + var(--safe-left));
+  header nav{
+    position:fixed;z-index:4;
+    left:var(--nav-edge);right:var(--nav-edge);bottom:20px;
+    left:calc(var(--nav-edge) + var(--safe-left));
+    right:calc(var(--nav-edge) + var(--safe-right));
+    bottom:var(--nav-bottom);
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    padding:7px 8px 10px;background:#a45829;
+    border:3px solid #602e21;border-radius:15px;
+    box-shadow:inset 0 2px #ffb54d,0 3px #552516,0 5px 10px #351a1444;
   }
-  nav button{flex:1 1 0;min-height:44px;white-space:nowrap;justify-content:center;padding:7px 0;gap:4px;font-size:13px}
+  header nav button{
+    min-height:44px;white-space:nowrap;justify-content:center;
+    padding:6px 0;gap:4px;font-size:13px;border-radius:8px;
+  }
+  body::after{
+    content:"";position:fixed;pointer-events:none;z-index:3;
+    inset:auto 0 0;height:var(--nav-space);
+    background:linear-gradient(transparent,#365430aa 60%,#324e30);
+  }
   .panorama{height:calc(240px + var(--safe-top))}
   #hero{height:165px;padding:10px 0 0 6px}
   #kicker{font-size:13px;letter-spacing:0}
@@ -96,8 +112,12 @@ dialog{
   .row{gap:3px}
   .row i{width:30px;height:32px}
   .tag{font-size:11px}
-  nav button{font-size:12px;gap:3px}
+  header nav button{font-size:12px;gap:3px}
   nav .sprite{font-size:21px}
   #filters button{padding-inline:6px}
 }
 
+@media(max-width:340px){
+  header nav{gap:4px;padding-inline:5px}
+  header nav .sprite{font-size:18px}
+}
