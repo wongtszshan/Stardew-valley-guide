@@ -5,15 +5,17 @@
     "location": "河流",
     "start": 6,
     "end": 19,
-    "weather": "晴"
+    "weather": "晴",
+    "en": "Sunfish"
   },
   {
     "name": "鲶鱼",
-    "seasons": "春秋",
+    "seasons": "春秋冬",
     "location": "河流",
     "start": 6,
     "end": 24,
-    "weather": "雨"
+    "weather": "雨",
+    "en": "Catfish"
   },
   {
     "name": "西鲱",
@@ -21,7 +23,8 @@
     "location": "河流",
     "start": 9,
     "end": 26,
-    "weather": "雨"
+    "weather": "雨",
+    "en": "Shad"
   },
   {
     "name": "鲷鱼",
@@ -29,7 +32,8 @@
     "location": "河流",
     "start": 18,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Bream"
   },
   {
     "name": "小嘴鲈鱼",
@@ -37,7 +41,8 @@
     "location": "镇河/森林池塘",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Smallmouth Bass"
   },
   {
     "name": "大嘴鲈鱼",
@@ -45,7 +50,8 @@
     "location": "山湖",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Largemouth Bass"
   },
   {
     "name": "鲤鱼",
@@ -53,7 +59,8 @@
     "location": "山湖",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Carp"
   },
   {
     "name": "大头鱼",
@@ -61,7 +68,8 @@
     "location": "山湖",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Bullhead"
   },
   {
     "name": "鲢鱼",
@@ -69,7 +77,8 @@
     "location": "山湖/森林河",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Chub"
   },
   {
     "name": "沙丁鱼",
@@ -77,7 +86,8 @@
     "location": "海洋",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Sardine"
   },
   {
     "name": "鳀鱼",
@@ -85,7 +95,8 @@
     "location": "海洋",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Anchovy"
   },
   {
     "name": "鲱鱼",
@@ -93,7 +104,8 @@
     "location": "海洋",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Herring"
   },
   {
     "name": "比目鱼",
@@ -101,7 +113,8 @@
     "location": "海洋",
     "start": 6,
     "end": 20,
-    "weather": "全"
+    "weather": "全",
+    "en": "Flounder"
   },
   {
     "name": "鳗鱼",
@@ -109,7 +122,8 @@
     "location": "海洋",
     "start": 16,
     "end": 26,
-    "weather": "雨"
+    "weather": "雨",
+    "en": "Eel"
   },
   {
     "name": "大比目鱼",
@@ -117,7 +131,8 @@
     "location": "海洋",
     "start": 6,
     "end": 11,
-    "weather": "全"
+    "weather": "全",
+    "en": "Halibut"
   },
   {
     "name": "大比目鱼",
@@ -125,7 +140,8 @@
     "location": "海洋",
     "start": 19,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Halibut"
   },
   {
     "name": "金枪鱼",
@@ -133,15 +149,17 @@
     "location": "海洋",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Tuna"
   },
   {
     "name": "红鲷鱼",
-    "seasons": "夏秋",
+    "seasons": "夏秋冬",
     "location": "海洋",
     "start": 6,
     "end": 19,
-    "weather": "雨"
+    "weather": "雨",
+    "en": "Red Snapper"
   },
   {
     "name": "罗非鱼",
@@ -149,7 +167,8 @@
     "location": "海洋",
     "start": 6,
     "end": 14,
-    "weather": "全"
+    "weather": "全",
+    "en": "Tilapia"
   },
   {
     "name": "河豚",
@@ -157,7 +176,8 @@
     "location": "海洋",
     "start": 12,
     "end": 16,
-    "weather": "晴"
+    "weather": "晴",
+    "en": "Pufferfish"
   },
   {
     "name": "章鱼",
@@ -165,15 +185,17 @@
     "location": "海洋",
     "start": 6,
     "end": 13,
-    "weather": "全"
+    "weather": "全",
+    "en": "Octopus"
   },
   {
-    "name": "超级海参",
+    "name": "大海参",
     "seasons": "夏秋",
     "location": "海洋",
     "start": 18,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Super Cucumber"
   },
   {
     "name": "虹鳟鱼",
@@ -181,7 +203,8 @@
     "location": "河流/山湖",
     "start": 6,
     "end": 19,
-    "weather": "晴"
+    "weather": "晴",
+    "en": "Rainbow Trout"
   },
   {
     "name": "狗鱼",
@@ -189,7 +212,8 @@
     "location": "河流/森林池塘",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Pike"
   },
   {
     "name": "鲟鱼",
@@ -197,7 +221,8 @@
     "location": "山湖",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Sturgeon"
   },
   {
     "name": "鲑鱼",
@@ -205,7 +230,8 @@
     "location": "河流",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Salmon"
   },
   {
     "name": "虎纹鳟鱼",
@@ -213,15 +239,17 @@
     "location": "河流",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Tiger Trout"
   },
   {
     "name": "大眼鱼",
-    "seasons": "秋",
+    "seasons": "秋冬",
     "location": "河流/山湖/森林池塘",
     "start": 12,
     "end": 26,
-    "weather": "雨"
+    "weather": "雨",
+    "en": "Walleye"
   },
   {
     "name": "海参",
@@ -229,23 +257,26 @@
     "location": "海洋",
     "start": 6,
     "end": 19,
-    "weather": "全"
+    "weather": "全",
+    "en": "Sea Cucumber"
   },
   {
-    "name": "长鳍金枪鱼",
+    "name": "青花鱼",
     "seasons": "秋冬",
     "location": "海洋",
     "start": 6,
     "end": 11,
-    "weather": "全"
+    "weather": "全",
+    "en": "Albacore"
   },
   {
-    "name": "长鳍金枪鱼",
+    "name": "青花鱼",
     "seasons": "秋冬",
     "location": "海洋",
     "start": 18,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Albacore"
   },
   {
     "name": "鱿鱼",
@@ -253,7 +284,8 @@
     "location": "海洋",
     "start": 18,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Squid"
   },
   {
     "name": "河鲈",
@@ -261,7 +293,8 @@
     "location": "河流/山湖/森林池塘",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Perch"
   },
   {
     "name": "蛇齿单线鱼",
@@ -269,7 +302,8 @@
     "location": "河流/山湖",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Lingcod"
   },
   {
     "name": "午夜鲤鱼",
@@ -277,7 +311,8 @@
     "location": "山湖/森林池塘",
     "start": 22,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Midnight Carp"
   },
   {
     "name": "木跃鱼",
@@ -285,15 +320,17 @@
     "location": "秘密森林",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Woodskip"
   },
   {
     "name": "鲶鱼",
-    "seasons": "春夏秋",
-    "location": "秘密森林",
+    "seasons": "春夏秋冬",
+    "location": "秘密森林/女巫沼泽",
     "start": 6,
     "end": 24,
-    "weather": "雨"
+    "weather": "雨",
+    "en": "Catfish"
   },
   {
     "name": "沙鱼",
@@ -301,7 +338,8 @@
     "location": "沙漠",
     "start": 6,
     "end": 20,
-    "weather": "全"
+    "weather": "全",
+    "en": "Sandfish"
   },
   {
     "name": "蝎鲤鱼",
@@ -309,7 +347,9 @@
     "location": "沙漠",
     "start": 6,
     "end": 20,
-    "weather": "全"
+    "weather": "全",
+    "en": "Scorpion Carp",
+    "note": "钓鱼 4 级"
   },
   {
     "name": "鬼鱼",
@@ -317,7 +357,8 @@
     "location": "矿井20或60层",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Ghostfish"
   },
   {
     "name": "石鱼",
@@ -325,7 +366,8 @@
     "location": "矿井20层",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Stonefish"
   },
   {
     "name": "冰柱鱼",
@@ -333,7 +375,8 @@
     "location": "矿井60层",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Ice Pip"
   },
   {
     "name": "岩浆鳗鱼",
@@ -341,7 +384,8 @@
     "location": "矿井100层",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Lava Eel"
   },
   {
     "name": "史莱姆鱼",
@@ -349,14 +393,500 @@
     "location": "突变虫穴",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "en": "Slimejack"
   },
   {
     "name": "鲤鱼",
     "seasons": "全",
+    "location": "下水道/秘密森林",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Carp"
+  },
+  {
+    "name": "红鲻鱼",
+    "seasons": "夏冬",
+    "location": "海洋",
+    "start": 6,
+    "end": 19,
+    "weather": "全",
+    "en": "Red Mullet"
+  },
+  {
+    "name": "麻哈脂鲤",
+    "seasons": "夏",
+    "location": "森林河",
+    "start": 6,
+    "end": 19,
+    "weather": "全",
+    "en": "Dorado"
+  },
+  {
+    "name": "虾虎鱼",
+    "seasons": "全",
+    "location": "森林河 · 南侧瀑布下方",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Goby"
+  },
+  {
+    "name": "虚空鲑鱼",
+    "seasons": "全",
+    "location": "女巫沼泽",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Void Salmon"
+  },
+  {
+    "name": "黄貂鱼",
+    "seasons": "全",
+    "location": "姜岛 · 海盗湾",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Stingray"
+  },
+  {
+    "name": "狮子鱼",
+    "seasons": "全",
+    "location": "姜岛 · 南部、东南及西部海岸",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Lionfish"
+  },
+  {
+    "name": "蓝铁饼鱼",
+    "seasons": "全",
+    "location": "姜岛 · 北部及西部淡水",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Blue Discus"
+  },
+  {
+    "name": "比目鱼",
+    "seasons": "全",
+    "location": "姜岛 · 海岸",
+    "start": 6,
+    "end": 20,
+    "weather": "全",
+    "en": "Flounder"
+  },
+  {
+    "name": "金枪鱼",
+    "seasons": "全",
+    "location": "姜岛 · 海岸",
+    "start": 6,
+    "end": 19,
+    "weather": "全",
+    "en": "Tuna"
+  },
+  {
+    "name": "罗非鱼",
+    "seasons": "全",
+    "location": "姜岛 · 北部及西部淡水",
+    "start": 6,
+    "end": 14,
+    "weather": "全",
+    "en": "Tilapia"
+  },
+  {
+    "name": "河豚",
+    "seasons": "全",
+    "location": "姜岛 · 海岸",
+    "start": 12,
+    "end": 16,
+    "weather": "晴",
+    "en": "Pufferfish"
+  },
+  {
+    "name": "章鱼",
+    "seasons": "全",
+    "location": "姜岛 · 西部海岸",
+    "start": 6,
+    "end": 13,
+    "weather": "全",
+    "en": "Octopus"
+  },
+  {
+    "name": "大海参",
+    "seasons": "全",
+    "location": "姜岛 · 海岸",
+    "start": 18,
+    "end": 26,
+    "weather": "全",
+    "en": "Super Cucumber"
+  },
+  {
+    "name": "午夜鲤鱼",
+    "seasons": "全",
+    "location": "姜岛 · 北部及西部淡水",
+    "start": 22,
+    "end": 26,
+    "weather": "全",
+    "en": "Midnight Carp"
+  },
+  {
+    "name": "绯红鱼",
+    "seasons": "夏",
+    "location": "海洋 · 沙滩东码头",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "鱼王",
+    "note": "钓鱼 5 级 · 每个角色限捕一次",
+    "en": "Crimsonfish"
+  },
+  {
+    "name": "绯红鱼之子",
+    "seasons": "全",
+    "location": "海洋 · 沙滩东码头",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "二代鱼王",
+    "note": "钓鱼 5 级 · 仅齐先生「大家族」任务期间",
+    "en": "Son of Crimsonfish"
+  },
+  {
+    "name": "鮟鱇鱼",
+    "seasons": "秋",
+    "location": "镇河 · 超市北边木桥",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "鱼王",
+    "note": "钓鱼 3 级 · 每个角色限捕一次",
+    "en": "Angler"
+  },
+  {
+    "name": "雌鮟鱇鱼",
+    "seasons": "全",
+    "location": "镇河 · 超市北边木桥",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "二代鱼王",
+    "note": "钓鱼 3 级 · 仅齐先生「大家族」任务期间",
+    "en": "Ms. Angler"
+  },
+  {
+    "name": "传说之鱼",
+    "seasons": "春",
+    "location": "山湖 · 朝沉木远抛",
+    "start": 6,
+    "end": 26,
+    "weather": "雨",
+    "kind": "鱼王",
+    "note": "钓鱼 10 级 · 每个角色限捕一次",
+    "en": "Legend"
+  },
+  {
+    "name": "传说之鱼二代",
+    "seasons": "全",
+    "location": "山湖 · 朝沉木远抛",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "二代鱼王",
+    "note": "钓鱼 10 级 · 仅齐先生「大家族」任务期间",
+    "en": "Legend II"
+  },
+  {
+    "name": "冰川鱼",
+    "seasons": "冬",
+    "location": "森林河 · 箭头岛南端",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "鱼王",
+    "note": "钓鱼 6 级 · 每个角色限捕一次",
+    "en": "Glacierfish"
+  },
+  {
+    "name": "小冰川鱼",
+    "seasons": "全",
+    "location": "森林河 · 箭头岛南端",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "二代鱼王",
+    "note": "钓鱼 6 级 · 仅齐先生「大家族」任务期间",
+    "en": "Glacierfish Jr."
+  },
+  {
+    "name": "变种鲤鱼",
+    "seasons": "全",
     "location": "下水道",
     "start": 6,
     "end": 26,
-    "weather": "全"
+    "weather": "全",
+    "kind": "鱼王",
+    "note": "每个角色限捕一次",
+    "en": "Mutant Carp"
+  },
+  {
+    "name": "放射性鲤鱼",
+    "seasons": "全",
+    "location": "下水道",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "二代鱼王",
+    "note": "仅齐先生「大家族」任务期间",
+    "en": "Radioactive Carp"
+  },
+  {
+    "name": "午夜鱿鱼",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "夜市",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Midnight Squid"
+  },
+  {
+    "name": "幽灵鱼",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "夜市",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Spook Fish"
+  },
+  {
+    "name": "水滴鱼",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "夜市",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Blobfish"
+  },
+  {
+    "name": "海参",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "夜市",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Sea Cucumber"
+  },
+  {
+    "name": "大海参",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "夜市",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Super Cucumber"
+  },
+  {
+    "name": "章鱼",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "夜市",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Octopus"
+  },
+  {
+    "name": "海凝胶",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "藻类与凝胶",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Sea Jelly"
+  },
+  {
+    "name": "海草",
+    "seasons": "冬",
+    "location": "夜市潜艇",
+    "start": 17,
+    "end": 26,
+    "weather": "全",
+    "kind": "藻类与凝胶",
+    "note": "冬 15–17 日 · 17–23 点登艇，约半小时下潜",
+    "en": "Seaweed"
+  },
+  {
+    "name": "龙虾",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Lobster"
+  },
+  {
+    "name": "螃蟹",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Crab"
+  },
+  {
+    "name": "鸟蛤",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Cockle"
+  },
+  {
+    "name": "蚌",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Mussel"
+  },
+  {
+    "name": "虾",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Shrimp"
+  },
+  {
+    "name": "牡蛎",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Oyster"
+  },
+  {
+    "name": "蛤",
+    "seasons": "全",
+    "location": "海洋",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Clam"
+  },
+  {
+    "name": "小龙虾",
+    "seasons": "全",
+    "location": "淡水 · 河流/山湖/池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Crayfish"
+  },
+  {
+    "name": "蜗牛",
+    "seasons": "全",
+    "location": "淡水 · 河流/山湖/池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Snail"
+  },
+  {
+    "name": "玉黍螺",
+    "seasons": "全",
+    "location": "淡水 · 河流/山湖/池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "kind": "蟹笼",
+    "en": "Periwinkle"
+  },
+  {
+    "name": "海草",
+    "seasons": "全",
+    "location": "海洋/姜岛海岸",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Seaweed",
+    "kind": "藻类与凝胶"
+  },
+  {
+    "name": "海凝胶",
+    "seasons": "全",
+    "location": "海洋/姜岛海岸",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Sea Jelly",
+    "kind": "藻类与凝胶"
+  },
+  {
+    "name": "河凝胶",
+    "seasons": "全",
+    "location": "河流/山湖/池塘/姜岛淡水/沙漠",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "River Jelly",
+    "kind": "藻类与凝胶"
+  },
+  {
+    "name": "洞穴凝胶",
+    "seasons": "全",
+    "location": "矿井20、60、100层",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Cave Jelly",
+    "kind": "藻类与凝胶"
+  },
+  {
+    "name": "绿藻",
+    "seasons": "全",
+    "location": "河流/山湖/森林池塘",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "Green Algae",
+    "kind": "藻类与凝胶"
+  },
+  {
+    "name": "白藻",
+    "seasons": "全",
+    "location": "矿井/下水道/突变虫穴/女巫沼泽",
+    "start": 6,
+    "end": 26,
+    "weather": "全",
+    "en": "White Algae",
+    "kind": "藻类与凝胶"
   }
 ]

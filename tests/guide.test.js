@@ -78,3 +78,28 @@ test('all displayed assets have atlas positions and app icons exist', () => {
     assert.equal(png.readUInt32BE(20),size)
   }
 })
+
+test('collection size, grouped hours, name aliases and conditions', () => {
+  const all = {...options,mode:1}
+  const view = changes => fishing(db,{...all,...changes}).html
+  const count = changes => (view(changes).match(/<article/g) || []).length
+  assert.equal(count({}),77)
+  assert.equal(count({kind:3}),5)
+  assert.equal(count({kind:4}),10)
+  assert.equal(count({kind:5}),6)
+  for (const q of ['青花鱼','长鳍金枪鱼','albacore']) {
+    assert.equal(count({q}),1)
+    assert.match(view({q}),/青花鱼.*06:00–11:00 \/ 18:00–次日 02:00/s)
+  }
+  assert.match(view({q:'青花鱼',mode:0}),/当前条件不匹配/)
+  const albacore = db.fish.filter(f => f.name === '青花鱼')
+  for (const h of [6,10,11,17,18,25]) {
+    assert.equal(albacore.some(f=>matches(f,{...options,t:84,hour:h-5})),h<11||h>=18)
+  }
+  for (const d of [14,15,17,18]) assert.equal(count({area:11,mode:0,t:83+d}),d===15||d===17?8:0)
+  assert.match(view({area:10}),/黄貂鱼/)
+  assert.match(view({area:12}),/虚空鲑鱼/)
+  assert.match(gifts(db,{...options,q:'超级海参'}).html,/法师/)
+  assert.match(farming(db,{...options,t:28,q:'夏南瓜'}).html,/金皮西葫芦/)
+  assert.match(farming(db,{...options,mode:4}).html,/齐瓜/)
+})

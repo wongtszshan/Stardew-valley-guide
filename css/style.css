@@ -107,3 +107,13 @@ dialog h2 .sprite{font-size:48px}
 .empty{padding-block:26px}
 footer{font-size:13px;text-align:center;padding-block:28px 48px;color:#fff5cd}
 footer a{color:inherit;text-decoration-color:currentColor}
+
+
+.collection{background-image:url(../assets/collection.png);background-size:12em auto}
+.fish.line{align-items:flex-start}
+.fish .stretch,.fish .stretch div{min-width:0;text-align:left}
+.catch-title{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.catch-rule{margin-top:5px;line-height:1.6;font-size:13px;color:var(--sub)}
+.catch-rule+.catch-rule{padding-top:6px;border-top:1px dashed var(--rule)}
+.catch-rule b,.fish .catch-rule p{color:var(--ink)}
+.catch-rule p{margin:0;font-variant-numeric:tabular-nums}

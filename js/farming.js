@@ -36,13 +36,24 @@ function row(c, t) {
   </tr>`
 }
 
+const special = [
+  ['纤维','纤维种子','四季露天 · 不用浇水，7 天成熟',7],
+  ['齐瓜','齐豆','仅齐先生的作物任务期间 · 4 天成熟，注意任务期限',4],
+  ['仙人掌果子','仙人掌种子 / 仙人掌果实','温室、室内花盆或姜岛 · 12 天成熟，每 3 天再收',12]
+]
+
 export function farming({ crops }, { t, wet, mode, sort, q }) {
   const all = seasonal(crops, t, wet)
   const viable = all.filter(c => c.count)
   const water = all.find(c => c.irrigatedDays)
-  const filters = chips(['来得及 ' + viable.length, '本季全部', '皮埃尔', '可连收'], mode)
+  const filters = chips(['来得及 ' + viable.length, '本季全部', '皮埃尔', '可连收','特殊作物'], mode)
     + select('sort', ['默认排序', '最快收成', '最晚播种日', '每株净收益 ↓'], sort)
     + (water ? `<button data-action="water" class="${wet ? 'on' : ''}" aria-pressed="${wet}">${wet ? '✓ ' : ''}${water.name}临水</button>` : '')
+  const extras = special.filter(([name,seed]) => name.includes(q) || seed.includes(q))
+    .map(([name,seed,hint,days]) => `<div class="item row"><i>${sprite(name)}</i>
+      <div><b>${wiki(name)}</b> · ${seed.split(' / ')[0]}<p>${hint}</p>
+      <small>今天种下，预计 ${stamp(t+days)} 首收</small></div></div>`).join('')
+  if (mode === 4) return {filters: chips(['来得及 '+viable.length,'本季全部','皮埃尔','可连收','特殊作物'],mode), html:extras || empty}
   const compare = [
     (a,b) => b.local - a.local || a.days - b.days,
     (a,b) => a.days - b.days,
@@ -52,6 +63,7 @@ export function farming({ crops }, { t, wet, mode, sort, q }) {
   const rows = all.filter(c => (mode === 1 || c.count) && (mode !== 2 || c.local) &&
     (mode !== 3 || c.regrow) && [c.name, c.source, ...(c.aliases || [])].some(v => v.includes(q)))
     .sort((a,b) => Number(!a.count) - Number(!b.count) || compare(a,b))
+  if (!rows.length && q && extras && mode < 2) return {filters,html:extras}
   const first = rows.filter(c => c.count).sort((a,b) => a.days - b.days)[0]
   let info = first ? `当天播种，最快 <b>${stamp(first.first)}</b> 收获 · ${first.name}` : ''
   if (!viable.length) info = '当季露天作物都赶不上了，可以查看下季。'
@@ -77,3 +89,4 @@ export function detail(c) {
     ${c.profit == null ? '' : `<p>单次播种净收益　<b>${c.profit}g / 株</b></p>`}
     ${wiki(c.name)}`
 }
+

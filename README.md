@@ -11,7 +11,7 @@
 ## 维护资料
 
 - `data/crops.json` 包含适生季节、首熟天数、再生间隔、单次产量、价格和种子来源。未知价格用 null。pierreYear 为皮埃尔开始出售的年份，irrigatedDays 为临水生长天数。
-- `data/fish.json` 每个时间段一条，包含开始时刻，不含结束时刻。24 和 25 代表午夜与凌晨一点。
+- `data/fish.json` 每个地点与时间段一条，筛选后合并显示，包含开始时刻，不含结束时刻。24 和 25 代表午夜与凌晨一点。
 - `data/villagers.json` 包含生日、出现年份和最爱节选。`data/festivals.json` 以季节和日数组合作为键。
 - 更新时只编辑受信任的静态资料，运行测试后整体发布。将来如从外部来源同步，先在构建阶段验证字段并清理 HTML，再生成同结构的静态 JSON。不要将访问凭据放进前端。
 
@@ -19,13 +19,14 @@
 
 `js/catalog.js` 是资料加载入口。`js/calendar.js` 使用从零开始的绝对日序。`js/farming.js`、`js/fishing.js` 和 `js/villagers.js` 提供独立查询，`js/sidebar.js` 组合月历与提示。`js/app.js` 管理页面内筛选及交互。桌面和移动端样式分别位于 `css/style.css`、`css/mobile.css`。
 
-基础数据沿用第一版，鱼类与礼物为节选。参考 [作物](https://zh.stardewvalleywiki.com/农作物)、[鱼类](https://stardewvalleywiki.com/Fish)、[礼物](https://stardewvalleywiki.com/List_of_All_Gifts)。
+鱼类覆盖 1.6 收集页 72 项和大家族任务 5 项。钓点、最爱礼物为节选，不模拟魔法鱼饵、解锁进度和任务状态。参考 [作物](https://zh.stardewvalleywiki.com/农作物)、[鱼类](https://stardewvalleywiki.com/Fish)、[礼物](https://stardewvalleywiki.com/List_of_All_Gifts)。
 
 ## 图像与署名
 
 星露谷物语与游戏图像 © ConcernedApe（Eric Barone）。本项目为非官方、非商业查询手册。素材来自 [1.6.15 图像资料](https://github.com/ffffhx/stardew-valley-assets)，原作权利归相应权利人所有。
 
-- assets/objects.png 为手册所用的物品图集，来自 Maps/springobjects 和 TileSheets/Objects_2。花朵、腌菜和果酒使用代表色。
+- assets/objects.png 和 assets/collection.png 为手册所用的物品图集，来自 Maps/springobjects 和 TileSheets/Objects_2。花朵、腌菜和果酒使用代表色。
 - assets/portraits.png 为 34 位居民的默认表情，来自 Portraits。图集位置与 js/sprites.js 中的名称对应，与查询排序无关。
 - assets/farm.png 用于页头季节风景，包含房屋、鸡、四季树木和山景。网页与桌面图标采用星之果实和自绘木框。
 - 发布时请同时包含 assets/ 和 manifest.webmanifest。全部图片随手册发布，无第三方图片请求。
+

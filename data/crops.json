@@ -191,7 +191,7 @@
     "pierreYear": 1
   },
   {
-    "name": "番茄",
+    "name": "西红柿",
     "seasons": "夏",
     "days": 11,
     "regrow": 4,
@@ -199,7 +199,10 @@
     "price": 60,
     "source": "皮埃尔",
     "yield": 1,
-    "pierreYear": 1
+    "pierreYear": 1,
+    "aliases": [
+      "番茄"
+    ]
   },
   {
     "name": "啤酒花",
@@ -224,7 +227,7 @@
     "pierreYear": 1
   },
   {
-    "name": "虞美人",
+    "name": "虞美人花",
     "seasons": "夏",
     "days": 7,
     "regrow": 0,
@@ -232,7 +235,10 @@
     "price": 140,
     "source": "皮埃尔",
     "yield": 1,
-    "pierreYear": 1
+    "pierreYear": 1,
+    "aliases": [
+      "虞美人"
+    ]
   },
   {
     "name": "夏季亮片",
@@ -268,7 +274,7 @@
     "pierreYear": null
   },
   {
-    "name": "夏南瓜",
+    "name": "金皮西葫芦",
     "seasons": "夏",
     "days": 6,
     "regrow": 3,
@@ -276,7 +282,10 @@
     "price": 45,
     "source": "挖种子点",
     "yield": 1,
-    "pierreYear": null
+    "pierreYear": null,
+    "aliases": [
+      "夏南瓜"
+    ]
   },
   {
     "name": "芋头",

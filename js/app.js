@@ -11,7 +11,7 @@ import { select } from './ui.js'
 const $ = selector => document.querySelector(selector)
 const pages = [
   { title:'种植规划', hint:'搜索作物', view:farming, icon:'草莓' },
-  { title:'钓鱼图鉴', hint:'搜索鱼名', view:fishing, icon:'太阳鱼' },
+  { title:'钓鱼图鉴', hint:'鱼名、英文名或钓点', view:fishing, icon:'太阳鱼' },
   { title:'居民送礼', hint:'搜人名或礼物', view:gifts, icon:'粉红蛋糕' }
 ]
 const query = { t:14, page:0, q:'', mode:0, sort:0, wet:false, weather:0, area:0, hour:0 }
@@ -77,7 +77,7 @@ function onClick(event) {
   }
   if (date != null) return changeDate(+date)
   if (page != null) {
-    Object.assign(query,{page:+page,mode:0,q:''})
+    Object.assign(query,{page:+page,mode:0,kind:0,weather:0,hour:0,area:0,q:''})
     return render()
   }
   if (mode != null) {
@@ -95,7 +95,7 @@ $('#help').addEventListener('click', () => show(sprite('星之果实') + '谷间
   <p>直接选择年份、季节和日期，或点日历跳转。日期仅用于试算，刷新后回到第 1 年春 15 日。手册不读取存档，不保存或上传查询内容。</p>
   <h3>露天种植</h3><p>播种当天浇水，过一晚算一天。默认每天浇水、及时采收，无加速肥和农业学家加成。临水选项影响未碾米和芋头。皮埃尔筛选按当年常规货架，不保证当天开门。</p>
   <p>净收益按一次播种全部普通品质收成减一次种子费，不计随机增产、职业、加工或补种。未知成本显示横线。</p>
-  <h3>资料范围</h3><p>收录原版 1.6 主要作物、野种、常见钓点、部分最爱礼物和主要节日。未涵盖温室、模组、特殊任务及全部解锁条件。</p><p class="muted">游戏美术 © ConcernedApe · <a href="https://github.com/ffffhx/stardew-valley-assets" target="_blank" rel="noreferrer">素材来源</a></p>`))
+  <h3>资料范围</h3><p>收录原版 1.6 主要作物、野种、72 项鱼类收集品、5 种二代鱼王、部分最爱礼物和主要节日。未涵盖温室、模组、全部任务及解锁条件。</p><p class="muted">游戏美术 © ConcernedApe · <a href="https://github.com/ffffhx/stardew-valley-assets" target="_blank" rel="noreferrer">素材来源</a></p>`))
 
 async function start() {
   try {
@@ -113,3 +113,4 @@ async function start() {
   }
 }
 start()
+
