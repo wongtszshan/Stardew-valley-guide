@@ -51,14 +51,14 @@ dialog{
     left:calc(var(--nav-edge) + var(--safe-left));
     right:calc(var(--nav-edge) + var(--safe-right));
     bottom:var(--nav-bottom);
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
     padding:7px 8px 10px;background:#a45829;
     border:3px solid #602e21;border-radius:15px;
     box-shadow:inset 0 2px #ffb54d,0 3px #552516,0 5px 10px #351a1444;
   }
   header nav button{
-    min-height:44px;white-space:nowrap;justify-content:center;
-    padding:6px 0;gap:4px;font-size:13px;border-radius:8px;
+    flex-direction:column;min-height:52px;line-height:1.2;white-space:nowrap;justify-content:center;
+    padding:4px 0;gap:3px;font-size:12px;border-radius:8px;
   }
   body::after{
     content:"";position:fixed;pointer-events:none;z-index:3;
@@ -120,4 +120,21 @@ dialog{
 @media(max-width:340px){
   header nav{gap:4px;padding-inline:5px}
   header nav .sprite{font-size:18px}
+}
+
+@media(min-width:681px) and (max-width:960px){
+  header nav button{padding-inline:5px;font-size:13px;gap:3px}
+  header nav .sprite{font-size:21px}
+  header .brand{font-size:19px;letter-spacing:0}
+}
+@media(min-width:681px) and (max-width:800px){
+  header nav button{flex-direction:column}
+}
+@media(max-width:680px){
+  .story p,.story summary{font-size:14px}
+  .story summary{padding-block:10px}
+  .story-options{gap:5px}
+  .story-head b{font-size:15px}
+  .story-head .portrait{font-size:40px}
+  #q:focus{font-size:16px}
 }

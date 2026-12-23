@@ -30,3 +30,11 @@
 - assets/farm.png 用于页头季节风景，包含房屋、鸡、四季树木和山景。网页与桌面图标采用星之果实和自绘木框。
 - 发布时请同时包含 assets/ 和 manifest.webmanifest。全部图片随手册发布，无第三方图片请求。
 
+
+## 剧情手册
+
+`data/stories.json` 收录 1.6 主线、地区解锁、支线节选和居民事件（含部分奖励邮件）。每条的 source 对应中文维基页面，result 默认折叠。人物条目按心数整理，同一心数可对应多段或不同分支。查询不跟踪存档，也不推断前置事件已完成。
+
+日期按首段判断。from / until 使用从第一年春 1 日算起的零基日序，含首尾；skip 为每年重复的零基日序。seasons 限定季节，weekday / exceptDay 限定或排除星期。天气按事件所在地手动选择。未模拟商店营业、被节日占用的地图、每日 NPC 行程及玩家路线。
+
+参考 [游戏事件条件](https://github.com/ffffhx/stardew-valley-assets/tree/main/assets/Data/Events)、[任务](https://stardewvalleywiki.com/Quests)、[友谊](https://stardewvalleywiki.com/Friendship)、[居民](https://wiki.biligame.com/stardewvalley/居民)、[姜岛](https://zh.stardewvalleywiki.com/姜岛)。

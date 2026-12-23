@@ -103,3 +103,37 @@ test('collection size, grouped hours, name aliases and conditions', () => {
   assert.match(farming(db,{...options,t:28,q:'夏南瓜'}).html,/金皮西葫芦/)
   assert.match(farming(db,{...options,mode:4}).html,/齐瓜/)
 })
+
+import { stories, fitsDate } from '../js/stories.js'
+const events = JSON.parse(read('data/stories.json'))
+const eventView = extra => stories({...db,stories:events},{...options,...extra}).html
+test('story index covers every gift recipient, with local art and collapsed outcomes',()=>{
+  const html = eventView({})
+  assert.equal((html.match(/<details>/g)||[]).length,events.length)
+  assert.doesNotMatch(html,/details open|undefined|NaN/)
+  for (const r of events) {
+    for(const field of ['place','title','time','need','result','source']) assert.ok(r[field],field)
+    for (const who of r.people||[]) assert.ok(portrait(who),who)
+  }
+  for(const person of db.villagers) assert.ok(events.some(r=>r.people?.includes(person.name)),person.name)
+  assert.match(eventView({q:'蓝鸡'}),/谢恩 · 8 心/)
+  assert.match(eventView({q:'茶苗'}),/卡洛琳 · 2 心/)
+  assert.match(eventView({q:'艾略特 8心'}),/艾利欧特 · 8 心/)
+  assert.match(eventView({mode:5}),/克林特 · 6 心/)
+  assert.doesNotMatch(eventView({mode:4,person:1}),/社区中心 · 老鼠/)
+})
+test('calendar restrictions preserve missable seasons, weekday rules, and year rollovers',()=>{
+  const fits = (name,t)=>fitsDate(events.find(r=>r.title===name),t)
+  assert.equal(fits('山姆 · 3 心',83),true)
+  for(const t of [84,112]) assert.equal(fits('山姆 · 3 心',t),false)
+  assert.equal(fits('爷爷的评价',223),false)
+  assert.equal(fits('爷爷的评价',224),true)
+  assert.equal(fits('潘妮 · 8 心',112+44),false)
+  assert.equal(fits('潘妮 · 8 心',112+49),true)
+  assert.equal(fits('克林特 · 3 心',14),true)
+  assert.equal(fits('克林特 · 3 心',15),false)
+  assert.match(eventView({t:84,today:1}),/冬日谜团/)
+  assert.doesNotMatch(eventView({t:83,today:1}),/冬日谜团/)
+  assert.doesNotMatch(eventView({weather:1}),/塞巴斯蒂安 · 8 心/)
+  assert.match(eventView({weather:2}),/塞巴斯蒂安 · 8 心/)
+})

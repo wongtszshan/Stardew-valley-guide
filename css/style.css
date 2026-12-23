@@ -117,3 +117,19 @@ footer a{color:inherit;text-decoration-color:currentColor}
 .catch-rule+.catch-rule{padding-top:6px;border-top:1px dashed var(--rule)}
 .catch-rule b,.fish .catch-rule p{color:var(--ink)}
 .catch-rule p{margin:0;font-variant-numeric:tabular-nums}
+
+#title{scroll-margin-top:16px}
+.story-info{font-size:13px;line-height:1.65;background:#ffdf9c;border-radius:5px;padding:9px 12px}
+.story-options{width:100%;margin-top:3px}
+.story-options select{max-width:100%}
+.story-head,.badges{display:flex;align-items:center;gap:10px}
+.story-head .portrait{font-size:44px}
+.badges{gap:7px;flex-wrap:wrap;margin-top:2px;font-size:12px}
+.caution{color:#963f20;background:#ffdb9d;padding:1px 5px;border-radius:4px}
+.story p{margin:6px 0;line-height:1.65}
+.story-place{color:#35623a;font-weight:650}
+.story summary,.see-story{cursor:pointer;color:var(--green);font-weight:700}
+.story summary{padding:7px 0}
+.story details[open] p{background:#fff3d1;border-left:3px solid #ce8241;padding:9px 12px}
+.story small a,.see-story{font-size:13px}
+.see-story{margin:6px 0;padding:5px 9px}
