@@ -160,3 +160,28 @@ dialog{overscroll-behavior:contain}
 .formula p{margin:6px 0;color:var(--sub);font-size:14px}
 .machine-link,.operation div{margin-top:7px}
 .operation div{font-size:13px}
+
+/* Processing / profit handbook */
+.processing-controls{width:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.processing-controls select{flex:1;min-width:105px;max-width:100%}
+.processing-intro{background:#fff2cf;border-left:4px solid #658747;padding:12px 14px;border-radius:4px;margin:12px 0;color:var(--sub)}
+.processing-intro b{color:var(--green)}.processing-intro p{font-size:13px;margin-top:4px}
+.processing-item,.processing-faq{border:1px solid #dfad68;background:#fff1c8;border-radius:7px;padding:13px;margin:10px 0;min-width:0}
+.processing-head,.processing-name{display:flex;align-items:center;gap:8px;min-width:0}
+.processing-head{justify-content:space-between;align-items:flex-start}.processing-head .tag{white-space:normal;max-width:46%;text-align:center}
+.processing-name .sprite{font-size:36px}.processing-name h3{font-size:17px;letter-spacing:0;overflow-wrap:anywhere}
+.processing-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f7dda5;border-radius:5px;margin:10px 0;padding:8px 4px}
+.processing-metrics div{min-width:0;padding-inline:7px}.processing-metrics div+div{border-left:1px solid #dfb87d}
+.processing-metrics small,.processing-metrics strong{display:block;overflow-wrap:anywhere}
+.processing-metrics strong{font-variant-numeric:tabular-nums;font-size:17px}.processing-metrics .gain{color:var(--green)}
+.processing-route{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;color:var(--green)}
+.processing-route span{font-size:13px;color:var(--sub)}
+.processing-age{margin-top:7px;padding:6px 8px;border-radius:4px;background:#efe0ee;color:#715576;font-size:13px;overflow-wrap:anywhere}
+.processing-detail{border-top:1px dashed #dfad68;margin-top:11px;padding-top:5px}
+.processing-detail summary{cursor:pointer;font-weight:650;font-size:13px;color:var(--green);padding:5px 0}
+.processing-detail p,.processing-faq p{font-size:14px;line-height:1.65;margin:8px 0}
+.processing-options>div{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e8c88c}
+.processing-options span{min-width:0;overflow-wrap:anywhere}.processing-options span:last-child{text-align:right;flex:none;max-width:45%}
+.processing-options small{display:block;font-size:12px}.processing-options strong{color:var(--green)}
+.processing-source,.processing-foot{font-size:12px;color:var(--sub);margin-top:8px;display:block}
+.processing-faq h3{font-size:17px;margin-bottom:5px}

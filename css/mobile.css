@@ -167,3 +167,20 @@ dialog{
   header nav button{font-size:11px}
   #q{width:102px}
 }
+
+@media(max-width:680px){
+  header nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-inline:6px}
+  header nav button{font-size:clamp(10px,2.8vw,12px);padding-inline:0}
+  header nav .sprite{font-size:22px}
+  .processing-item,.processing-faq{padding:10px}
+  .processing-head .tag{font-size:11px}
+  .processing-metrics strong{font-size:15px}
+  .processing-metrics small{font-size:11px}
+  .processing-metrics div{padding-inline:5px}
+  .processing-controls select{min-width:95px}
+}
+@media(min-width:681px) and (max-width:1060px){
+  header nav{gap:4px} header nav button{gap:3px;padding-inline:5px}
+  header nav .sprite{font-size:22px}
+}
+@media(max-width:340px){header nav .sprite{font-size:18px} header nav{gap:3px;padding-inline:4px}}
