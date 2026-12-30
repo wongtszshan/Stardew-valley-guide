@@ -1,5 +1,5 @@
 import { entries, evaluate, sources } from './processing-data.js?v=6'
-import { sprite } from './sprites.js'
+import { sprite } from './sprites.js?v=6.1'
 import { chips, select } from './ui.js'
 
 const groups=['全部','水果','蔬菜谷物','采集资源','动物产品','成品与饲养','鲜花']
@@ -31,7 +31,7 @@ function renderCard(x,quality,artisan){
   const ages=ops.find(o=>o.age)
   const worth=best&&best.each>raw
   const label=worth?best.machine:best?'直接出售更值钱':'留用或直接出售'
-  return '<article class="processing-item"><div class="processing-head"><div class="processing-name">'+(sprite(x.name)||sprite(x.group===4?'布料':x.group===3?'紫蘑菇':x.group===1?'果酒':'腌菜'))+'<div><h3>'+x.name+'</h3><small>'+groups[x.group]+'</small></div></div><span class="tag '+(worth?'':'warn')+'">'+label+'</span></div>'+
+  return '<article class="processing-item"><div class="processing-head"><div class="processing-name">'+sprite(x.name)+'<div><h3>'+x.name+'</h3><small>'+groups[x.group]+'</small></div></div><span class="tag '+(worth?'':'warn')+'">'+label+'</span></div>'+
     '<div class="processing-metrics"><div><small>原料售价 / 个</small><strong>'+gold(raw)+'</strong></div><div><small>'+(best?'常规最佳 / 原料':'推荐')+'</small><strong>'+(best?gold(best.each):'—')+'</strong></div><div><small>额外价值 / 个</small><strong class="'+(worth?'gain':'')+'">'+(best?(best.delta>0?'+':'')+gold(best.delta):'—')+'</strong></div></div>'+
     (best?'<div class="processing-route"><b>'+best.name+'</b><span>'+best.machine+' · '+best.days+(best.n>1?' · '+best.n+' 个原料/批':'')+(best.wool?' · 期望值':'')+'</span></div>':'')+
     (ages?'<div class="processing-age">可继续陈酿 · '+ages.name+' <b>'+gold(ages.each)+'</b> · '+ages.days+'</div>':'')+

@@ -10,4 +10,135 @@ function tile(index, columns, kind) {
 
 export const portrait = name => tile(people.indexOf(name), 6, 'portrait')
 const extra = ["乳酪花椰菜","价格目录","伐木秘事","传说之鱼","传说之鱼二代","冰川鱼","午夜鱿鱼","变种鲤鱼","块茎拼盘","塞料面包","大黄派","小冰川鱼","小巷自助餐","小龙虾","帕尔玛奶酪茄子","幽灵鱼","怪兽香水","怪物图鉴","捕蟹秘籍","放射性矿锭","放射性鲤鱼","救生汉堡","柠檬石","椰林飘香","椰汁汤","水滴鱼","水煮洋蓟","河凝胶","洞穴凝胶","海之宝石","海之菜肴","海凝胶","海草","牡蛎","狮子鱼","玉黍螺","白藻","矮人小工具","矿工特供","红之盛宴","红鲻鱼","纤维","绯红鱼","绯红鱼之子","绿藻","葡萄干","蓝铁饼鱼","蔓越莓糖果","蔬菜什锦盖饭","蔬菜杂烩","薄煎饼","虚空鲑鱼","虾","虾虎鱼","蚌","蛤","螃蟹","谜之书","铜墙铁壁","防风草汤","雌鮟鱇鱼","香蕉布丁","香辣鳗鱼","鮟鱇鱼","鸟蛤","麻哈脂鲤","黄貂鱼","齐瓜"]
-export const sprite = name => tile(items.indexOf(name), 16, 'object') || tile(extra.indexOf(name), 12, 'collection')
+// Existing full-size local atlases; indices from the source objects.csv.
+const processingObjects = {
+  "苹果": [
+    613,
+    24
+  ],
+  "杏子": [
+    634,
+    24
+  ],
+  "樱桃": [
+    638,
+    24
+  ],
+  "香蕉": [
+    91,
+    24
+  ],
+  "黑莓": [
+    410,
+    24
+  ],
+  "野梅": [
+    406,
+    24
+  ],
+  "香味浆果": [
+    396,
+    24
+  ],
+  "覆盆子": [
+    296,
+    24
+  ],
+  "水晶果": [
+    414,
+    24
+  ],
+  "茶叶": [
+    815,
+    24
+  ],
+  "普通蘑菇": [
+    404,
+    24
+  ],
+  "羊肚菌": [
+    257,
+    24
+  ],
+  "鸡油菌": [
+    281,
+    24
+  ],
+  "熔岩菇": [
+    851,
+    24
+  ],
+  "红蘑菇": [
+    420,
+    24
+  ],
+  "树液": [
+    92,
+    24
+  ],
+  "苔藓": [
+    38,
+    8
+  ],
+  "蕨菜": [
+    259,
+    24
+  ],
+  "鸡蛋": [
+    176,
+    24
+  ],
+  "大鸡蛋": [
+    174,
+    24
+  ],
+  "鸭蛋": [
+    442,
+    24
+  ],
+  "恐龙蛋": [
+    107,
+    24
+  ],
+  "金蛋": [
+    928,
+    24
+  ],
+  "牛奶": [
+    184,
+    24
+  ],
+  "大瓶牛奶": [
+    186,
+    24
+  ],
+  "羊奶": [
+    436,
+    24
+  ],
+  "大瓶羊奶": [
+    438,
+    24
+  ],
+  "兔子的脚": [
+    446,
+    24
+  ],
+  "蛋黄酱": [
+    306,
+    24
+  ],
+  "奶酪": [
+    424,
+    24
+  ]
+}
+function fullObject(name) {
+  const found = processingObjects[name]
+  if (!found) return ''
+  const [index, columns] = found
+  const file = columns === 8 ? 'Objects_2.png' : 'springobjects.png'
+  const x = -(index % columns), y = -Math.floor(index / columns)
+  return `<span aria-hidden="true" class="sprite" style="background-image:url(assets/${file});background-size:${columns}em auto;background-position:${x}em ${y}em"></span>`
+}
+export const sprite = name => tile(items.indexOf(name), 16, 'object') || tile(extra.indexOf(name), 12, 'collection') || fullObject(name)
