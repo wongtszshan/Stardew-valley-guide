@@ -1,7 +1,7 @@
 import { workshop, detailFor } from './workshop.js'
-import { processing } from './processing.js?v=6.1'
+import { processing } from './processing.js?v=6.2'
 import { stories } from './stories.js'
-import { sprite } from './sprites.js?v=6.1'
+import { sprite } from './sprites.js?v=6.2'
 import { loadCatalog } from './catalog.js?v=5'
 import { year, season, seasons, day, week, dateIndex } from './calendar.js'
 import { farming, plan, detail } from './farming.js'
@@ -150,7 +150,7 @@ async function start() {
     $('#q').addEventListener('input', e => {
       query.limit = 30
       query.q = e.target.value.trim()
-      renderList(true)
+      if(query.page===5){query.mode=0;renderList()} else renderList(true)
     })
   } catch (error) {
     console.error(error)
